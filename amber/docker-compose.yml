@@ -1,0 +1,54 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: linha_mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    environment:
+      - TZ=America/Sao_Paulo
+    networks:
+      - linha_iot_net
+
+  nodered:
+    build:
+      context: ./nodered
+      dockerfile: Dockerfile
+    container_name: linha_nodered
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    ports:
+      - "1880:1880"
+    volumes:
+      - ./nodered/data:/data
+    environment:
+      - TZ=America/Sao_Paulo
+    networks:
+      - linha_iot_net
+
+  esteira-3d:
+    build:
+      context: ./esteira-3d
+      dockerfile: Dockerfile
+    container_name: linha_esteira_3d
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    ports:
+      - "8085:80"
+    networks:
+      - linha_iot_net
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
+
+networks:
+  linha_iot_net:
+    driver: bridge

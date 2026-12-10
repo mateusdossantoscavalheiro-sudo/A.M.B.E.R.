@@ -1,0 +1,1051 @@
+[
+  {
+    "id": "tab_scada",
+    "type": "tab",
+    "label": "SCADA - Linha de Montagem",
+    "disabled": false,
+    "info": "Supervisório SCADA (estilo WEGnology) para o projeto Verificação de Linha de Montagem (SENAI/CentroWEG).\n\nTópicos MQTT:\n- Entrada: linha/inspecao (conforme | nao_conforme)\n- Saída: linha/esteira/comando (LIGAR | PARAR)"
+  },
+  {
+    "id": "mqtt_broker_local",
+    "type": "mqtt-broker",
+    "name": "Mosquitto Local (Docker)",
+    "broker": "mosquitto",
+    "port": "1883",
+    "clientid": "nodered-scada-linha",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": ""
+  },
+  {
+    "id": "ui_base_scada",
+    "type": "ui-base",
+    "name": "A.M.B.E.R.",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "showPageTitle": true,
+    "navigationStyle": "fixed",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 5,
+    "showDisconnectNotification": true
+  },
+  {
+    "id": "ui_theme_weg",
+    "type": "ui-theme",
+    "name": "WEG Digital Carbon",
+    "colors": {
+      "surface": "#131820",
+      "primary": "#ff6b1a",
+      "bgPage": "#0b0e13",
+      "groupBg": "#11161d",
+      "groupOutline": "#232b36"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "14px",
+      "groupGap": "14px",
+      "groupBorderRadius": "5px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "page_scada",
+    "type": "ui-page",
+    "name": "Operação da Linha",
+    "ui": "ui_base_scada",
+    "path": "/scada",
+    "icon": "factory",
+    "layout": "grid",
+    "theme": "ui_theme_weg",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "page_simulador",
+    "type": "ui-page",
+    "name": "Bancada de Testes",
+    "ui": "ui_base_scada",
+    "path": "/simulador",
+    "icon": "tune",
+    "layout": "grid",
+    "theme": "ui_theme_weg",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 3,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "grp_status",
+    "type": "ui-group",
+    "name": "Operação da Linha & Controle",
+    "page": "page_scada",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "grp_kpis",
+    "type": "ui-group",
+    "name": "Indicadores de Desempenho",
+    "page": "page_analytics",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "grp_trend",
+    "type": "ui-group",
+    "name": "Tendência de Conformidade",
+    "page": "page_analytics",
+    "width": "6",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "grp_log",
+    "type": "ui-group",
+    "name": "Registro de Inspeções",
+    "page": "page_analytics",
+    "width": "6",
+    "height": "1",
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "grp_sim_ctrl",
+    "type": "ui-group",
+    "name": "Testes de Inspeção & Automação",
+    "page": "page_simulador",
+    "width": "6",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "grp_sim_mon",
+    "type": "ui-group",
+    "name": "Telemetria da Linha",
+    "page": "page_simulador",
+    "width": "6",
+    "height": "1",
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "cmt_entrada",
+    "type": "comment",
+    "z": "tab_scada",
+    "name": "1. ENTRADAS: Broker MQTT (linha/inspecao), Botões SCADA e Inicialização",
+    "info": "",
+    "x": 270,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "cmt_simulador",
+    "type": "comment",
+    "z": "tab_scada",
+    "name": "2. SIMULADOR SEM HARDWARE (Publica direto no Mosquitto -> linha/inspecao)",
+    "info": "",
+    "x": 290,
+    "y": 480,
+    "wires": []
+  },
+  {
+    "id": "mqtt_in_inspecao",
+    "type": "mqtt in",
+    "z": "tab_scada",
+    "name": "MQTT IN: linha/inspecao",
+    "topic": "linha/inspecao",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "mqtt_broker_local",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "fn_scada_core"
+      ]
+    ]
+  },
+  {
+    "id": "inj_boot",
+    "type": "inject",
+    "z": "tab_scada",
+    "name": "Inicializar SCADA (Boot)",
+    "props": [
+      {
+        "p": "topic",
+        "v": "init",
+        "vt": "str"
+      },
+      {
+        "p": "payload",
+        "v": "init",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "init",
+    "x": 150,
+    "y": 160,
+    "wires": [
+      [
+        "fn_scada_core"
+      ]
+    ]
+  },
+  {
+    "id": "ui_ev_sync",
+    "type": "ui-event",
+    "z": "tab_scada",
+    "ui": "ui_base_scada",
+    "name": "Evento Cliente (Sync Tela)",
+    "x": 150,
+    "y": 220,
+    "wires": [
+      [
+        "chg_sync_topic"
+      ]
+    ]
+  },
+  {
+    "id": "chg_sync_topic",
+    "type": "change",
+    "z": "tab_scada",
+    "name": "topic = sync",
+    "rules": [
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "sync",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 360,
+    "y": 220,
+    "wires": [
+      [
+        "fn_scada_core"
+      ]
+    ]
+  },
+  {
+    "id": "fn_scada_core",
+    "type": "function",
+    "z": "tab_scada",
+    "name": "Motor SCADA (Lógica, KPIs, Histórico e MQTT)",
+    "func": "function formatHora(date) {\n    return date.toLocaleTimeString('pt-BR', { hour12: false });\n}\n\nfunction criarEstadoInicial() {\n    const agora = new Date();\n    return {\n        esteira: 'PARADA_MANUAL',\n        total: 0,\n        conformes: 0,\n        naoConformes: 0,\n        paradasDefeito: 0,\n        taxaAprovacao: 100.0,\n        taxaRejeito: 0.0,\n        pecasPorMinuto: 0.0,\n        ultimaPeca: 'AGUARDANDO',\n        ultimaTag: '',\n        ultimaHora: '--:--:--',\n        inicioTurno: formatHora(agora),\n        timestamps: [],\n        historico: [],\n        mqttLog: [],\n        contagemPecas: {},\n        filtro: {\n            modo: 'combinado',\n            cores: ['white'],\n            formatos: ['triangle'],\n            personalizadas: ['white-triangle']\n        }\n    };\n}\n\nlet state = flow.get('scada');\nif (!state) {\n    state = criarEstadoInicial();\n}\nif (!state.filtro) {\n    state.filtro = criarEstadoInicial().filtro;\n}\nif (!state.contagemPecas) {\n    state.contagemPecas = {};\n}\n\nconst agora = new Date();\nconst horaAtual = formatHora(agora);\nconst nowMs = agora.getTime();\n\nfunction registrarMqtt(direcao, topico, payloadStr) {\n    state.mqttLog.unshift({\n        hora: horaAtual,\n        direcao: direcao,\n        topico: topico,\n        payload: String(payloadStr)\n    });\n    if (state.mqttLog.length > 20) {\n        state.mqttLog = state.mqttLog.slice(0, 20);\n    }\n}\n\nfunction recalcularMetricas() {\n    const janelaMs = 60000;\n    state.timestamps = state.timestamps.filter(t => (nowMs - t) <= janelaMs);\n    state.pecasPorMinuto = state.timestamps.length;\n\n    if (state.total > 0) {\n        state.taxaAprovacao = Number(((state.conformes / state.total) * 100).toFixed(1));\n        state.taxaRejeito = Number(((state.naoConformes / state.total) * 100).toFixed(1));\n    } else {\n        state.taxaAprovacao = 100.0;\n        state.taxaRejeito = 0.0;\n    }\n}\n\nfunction extrairTagVisao(payload) {\n    let raw = payload;\n    if (typeof raw === 'object' && raw !== null) {\n        raw = raw.tag || raw.classe || raw.class || raw.label || raw.objeto || raw.peca || raw.cor_poligono || raw.resultado || raw.status || '';\n    }\n    let s = String(raw || '').trim();\n    const m = s.match(/\\{\\s*(?:tag|classe|class|label|objeto|status)\\s*:\\s*([^}]+)\\}/i);\n    if (m) {\n        s = m[1];\n    }\n    return s\n        .replace(/[\"'{}]/g, '')\n        .trim()\n        .toLowerCase()\n        .normalize('NFD')\n        .replace(/[\\u0300-\\u036f]/g, '')\n        .replace(/[\\s_]+/g, '-');\n}\n\nfunction avaliarTagPeloFiltro(tag, filtro) {\n    const partes = tag.split('-');\n    const cor = partes[0] || '';\n    const formato = partes[1] || '';\n\n    if (filtro.modo === 'combinado') {\n        const okCor = Array.isArray(filtro.cores) && filtro.cores.includes(cor);\n        const okFmt = Array.isArray(filtro.formatos) && filtro.formatos.includes(formato);\n        return okCor && okFmt;\n    }\n    if (filtro.modo === 'cor') {\n        return Array.isArray(filtro.cores) && filtro.cores.includes(cor);\n    }\n    if (filtro.modo === 'formato') {\n        return Array.isArray(filtro.formatos) && filtro.formatos.includes(formato);\n    }\n    return Array.isArray(filtro.personalizadas) && filtro.personalizadas.includes(tag);\n}\n\nlet outTrend = null;\nlet outMqttCmd = null;\nlet outNotif = null;\nlet outFiltro = null;\n\nconst topic = String(msg.topic || '');\n\nif (topic === 'init' || topic === 'sync') {\n    recalcularMetricas();\n    outFiltro = { payload: { filtro: state.filtro, ultimaTag: state.ultimaTag } };\n} else if (topic === 'cfg_filtro') {\n    const p = msg.payload || {};\n    state.filtro = {\n        modo: p.modo || state.filtro.modo,\n        cores: Array.isArray(p.cores) ? p.cores : state.filtro.cores,\n        formatos: Array.isArray(p.formatos) ? p.formatos : state.filtro.formatos,\n        personalizadas: Array.isArray(p.personalizadas) ? p.personalizadas : state.filtro.personalizadas\n    };\n    outNotif = {\n        topic: 'Filtro Atualizado',\n        payload: 'Regra de inspeção ao vivo alterada para modo: ' + state.filtro.modo.toUpperCase(),\n        ui_update: { color: '#d9530f' }\n    };\n} else if (topic === 'cmd_reset') {\n    const estadoEsteiraAtual = state.esteira;\n    const logMqttAtual = state.mqttLog;\n    const filtroAtual = state.filtro;\n    state = criarEstadoInicial();\n    state.esteira = estadoEsteiraAtual;\n    state.mqttLog = logMqttAtual;\n    state.filtro = filtroAtual;\n    outTrend = { payload: [] };\n    outFiltro = { payload: { filtro: state.filtro, ultimaTag: state.ultimaTag } };\n    outNotif = {\n        topic: 'Turno Reiniciado',\n        payload: 'Contadores, estatísticas e histórico foram zerados.',\n        ui_update: { color: '#d9530f' }\n    };\n} else if (topic === 'cmd_esteira') {\n    const cmd = String(msg.payload || '').toUpperCase().trim();\n    if (cmd === 'LIGAR') {\n        state.esteira = 'RODANDO';\n        outMqttCmd = { topic: 'linha/esteira/comando', payload: 'LIGAR' };\n        registrarMqtt('TX', 'linha/esteira/comando', 'LIGAR');\n        outNotif = {\n            topic: 'Esteira em Operação',\n            payload: 'Linha liberada pelo operador (comando LIGAR enviado via MQTT).',\n            ui_update: { color: '#16a34a' }\n        };\n    } else if (cmd === 'PARAR') {\n        state.esteira = 'PARADA_MANUAL';\n        outMqttCmd = { topic: 'linha/esteira/comando', payload: 'PARAR' };\n        registrarMqtt('TX', 'linha/esteira/comando', 'PARAR');\n        outNotif = {\n            topic: 'Parada Manual',\n            payload: 'Esteira interrompida manualmente (comando PARAR enviado via MQTT).',\n            ui_update: { color: '#d9530f' }\n        };\n    }\n    recalcularMetricas();\n} else if (topic === 'linha/esteira/comando') {\n    const cmd = String(msg.payload || '').toUpperCase().trim();\n    if (cmd === 'LIGAR' && state.esteira !== 'RODANDO') {\n        state.esteira = 'RODANDO';\n        registrarMqtt('RX', 'linha/esteira/comando', 'LIGAR');\n    } else if (cmd === 'PARAR' && state.esteira === 'RODANDO') {\n        state.esteira = 'PARADA_MANUAL';\n        registrarMqtt('RX', 'linha/esteira/comando', 'PARAR');\n    } else {\n        return null;\n    }\n    recalcularMetricas();\n} else if (topic === 'linha/visao') {\n    const rawStr = typeof msg.payload === 'object' ? JSON.stringify(msg.payload) : String(msg.payload || '');\n    registrarMqtt('RX', 'linha/visao', rawStr);\n\n    const tag = extrairTagVisao(msg.payload);\n    if (!tag) {\n        node.warn('Payload vazio ou inválido em linha/visao: ' + rawStr);\n        return [null, null, null, null, null, null, null, null, { payload: state.mqttLog }, null, null];\n    }\n\n    let horaEvento = horaAtual;\n    let msEvento = nowMs;\n    if (typeof msg.payload === 'object' && msg.payload !== null && msg.payload.timestamp) {\n        const dt = new Date(msg.payload.timestamp);\n        if (!isNaN(dt.getTime())) {\n            horaEvento = formatHora(dt);\n            msEvento = dt.getTime();\n        }\n    }\n\n    state.total += 1;\n    state.ultimaHora = horaEvento;\n    state.ultimaTag = tag;\n    state.timestamps.push(nowMs);\n    state.contagemPecas[tag] = (state.contagemPecas[tag] || 0) + 1;\n\n    const aprovado = avaliarTagPeloFiltro(tag, state.filtro);\n    if (aprovado) {\n        state.conformes += 1;\n        state.ultimaPeca = 'CONFORME';\n        state.historico.unshift({\n            id: state.total,\n            hora: horaEvento,\n            status: 'CONFORME',\n            acao: 'Conforme (' + tag + ')'\n        });\n    } else {\n        state.naoConformes += 1;\n        state.paradasDefeito += 1;\n        state.ultimaPeca = 'NAO_CONFORME';\n        state.esteira = 'PARADA_DEFEITO';\n        state.historico.unshift({\n            id: state.total,\n            hora: horaEvento,\n            status: 'NAO_CONFORME',\n            acao: 'Intertravamento (' + tag + ')'\n        });\n        outMqttCmd = { topic: 'linha/esteira/comando', payload: 'PARAR' };\n        registrarMqtt('TX', 'linha/esteira/comando', 'PARAR');\n        outNotif = {\n            topic: 'ALARME DE QUALIDADE',\n            payload: 'Peça NÃO CONFORME [' + tag + '] detectada! Esteira travada aguardando liberação.',\n            ui_update: { color: '#dc2626' }\n        };\n    }\n\n    if (state.historico.length > 30) {\n        state.historico = state.historico.slice(0, 30);\n    }\n    recalcularMetricas();\n    outTrend = { topic: 'Aprovação (%)', payload: state.taxaAprovacao };\n    outFiltro = { payload: { filtro: state.filtro, ultimaTag: state.ultimaTag } };\n} else if (topic === 'linha/inspecao') {\n    let raw = msg.payload;\n    if (typeof raw === 'object' && raw !== null) {\n        raw = raw.status || raw.resultado || raw.classe || raw.estado || JSON.stringify(raw);\n    }\n    const valorOriginal = String(raw || '').trim();\n    const norm = valorOriginal\n        .toLowerCase()\n        .normalize('NFD')\n        .replace(/[\\u0300-\\u036f]/g, '')\n        .replace(/\\s+/g, '_');\n\n    registrarMqtt('RX', 'linha/inspecao', valorOriginal);\n\n    const isNaoConforme = (\n        norm === 'nao_conforme' || norm === 'naoconforme' || norm === 'reprovado' ||\n        norm === 'defeito' || norm === 'nok' || norm === '0' || norm === 'false'\n    );\n    const isConforme = (\n        norm === 'conforme' || norm === 'aprovado' || norm === 'ok' ||\n        norm === '1' || norm === 'true'\n    );\n\n    if (!isConforme && !isNaoConforme) {\n        node.warn('Payload não reconhecido em linha/inspecao: ' + valorOriginal);\n        return [null, null, null, null, null, null, null, null, { payload: state.mqttLog }, null, null];\n    }\n\n    state.total += 1;\n    state.ultimaHora = horaAtual;\n    state.timestamps.push(nowMs);\n\n    if (isConforme) {\n        state.conformes += 1;\n        state.ultimaPeca = 'CONFORME';\n        state.historico.unshift({\n            id: state.total,\n            hora: horaAtual,\n            status: 'CONFORME',\n            acao: 'Conforme'\n        });\n    } else {\n        state.naoConformes += 1;\n        state.paradasDefeito += 1;\n        state.ultimaPeca = 'NAO_CONFORME';\n        state.esteira = 'PARADA_DEFEITO';\n        state.historico.unshift({\n            id: state.total,\n            hora: horaAtual,\n            status: 'NAO_CONFORME',\n            acao: 'Intertravamento (PARAR)'\n        });\n        outMqttCmd = { topic: 'linha/esteira/comando', payload: 'PARAR' };\n        registrarMqtt('TX', 'linha/esteira/comando', 'PARAR');\n        outNotif = {\n            topic: 'ALARME DE QUALIDADE',\n            payload: 'Peça NÃO CONFORME (#' + state.total + ') detectada! Esteira parada aguardando liberação do operador.',\n            ui_update: { color: '#dc2626' }\n        };\n    }\n\n    if (state.historico.length > 30) {\n        state.historico = state.historico.slice(0, 30);\n    }\n\n    recalcularMetricas();\n    outTrend = { topic: 'Aprovação (%)', payload: state.taxaAprovacao };\n} else {\n    return null;\n}\n\nflow.set('scada', state);\n\nconst snapshot = {\n    esteira: state.esteira,\n    total: state.total,\n    conformes: state.conformes,\n    naoConformes: state.naoConformes,\n    paradasDefeito: state.paradasDefeito,\n    taxaAprovacao: state.taxaAprovacao,\n    taxaRejeito: state.taxaRejeito,\n    pecasPorMinuto: state.pecasPorMinuto,\n    ultimaPeca: state.ultimaPeca,\n    ultimaTag: state.ultimaTag,\n    ultimaHora: state.ultimaHora,\n    inicioTurno: state.inicioTurno,\n    contagemPecas: state.contagemPecas\n};\n\nreturn [\n    { payload: snapshot },\n    { payload: snapshot },\n    { payload: state.taxaAprovacao },\n    outTrend,\n    { payload: snapshot },\n    { payload: state.historico },\n    outMqttCmd,\n    outNotif,\n    { payload: state.mqttLog },\n    outFiltro,\n    { payload: state.contagemPecas }\n];",
+    "outputs": 11,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 630,
+    "y": 240,
+    "wires": [
+      [
+        "tpl_status",
+        "tpl_amber_shell"
+      ],
+      [
+        "tpl_kpis"
+      ],
+      [],
+      [
+        "chart_trend"
+      ],
+      [],
+      [
+        "tpl_log"
+      ],
+      [
+        "mqtt_out_comando"
+      ],
+      [
+        "ui_notif_alarme"
+      ],
+      [
+        "tpl_mqtt_mon"
+      ],
+      [
+        "tpl_filtro"
+      ],
+      [
+        "tpl_pecas_count"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_status",
+    "type": "ui-template",
+    "z": "tab_scada",
+    "group": "grp_status",
+    "page": "",
+    "ui": "",
+    "name": "Banner Status SCADA",
+    "order": 1,
+    "width": "12",
+    "height": "0",
+    "head": "",
+    "format": "<template>\n  <div class=\"scada-shell\" :class=\"[esteira === 'RODANDO' ? 'state-run' : 'state-stop', { 'alarm-pulse': alarmPulse }]\">\n    <!-- CABEÇALHO + BOTOEIRA INDUSTRIAL -->\n    <div class=\"top-bar\">\n      <div class=\"status-left\">\n        <span class=\"led\" :class=\"esteira === 'RODANDO' ? 'led-green' : 'led-red'\"></span>\n        <div>\n          <div class=\"eyebrow\">MONITORAMENTO DA ESTEIRA</div>\n          <div class=\"main-title\">{{ statusTitulo }}</div>\n          <div class=\"sub-title\">{{ statusDetalhe }}</div>\n        </div>\n      </div>\n\n      <div class=\"controls-bezel\">\n        <button\n          class=\"ind-btn ind-start\"\n          :class=\"{ pressed: esteira === 'RODANDO' }\"\n          @click=\"enviarCmd('LIGAR')\"\n        >\n          <span class=\"btn-led\"></span>\n          {{ esteira === 'RODANDO' ? 'EM OPERAÇÃO' : 'INICIAR' }}\n        </button>\n\n        <button\n          class=\"ind-btn ind-stop\"\n          :class=\"{ pressed: esteira !== 'RODANDO' }\"\n          @click=\"enviarCmd('PARAR')\"\n        >\n          <span class=\"btn-led-o\"></span>\n          {{ esteira === 'PARADA_DEFEITO' ? 'INTERTRAVADA' : (esteira === 'PARADA_MANUAL' ? 'PARADA' : 'PARAR') }}\n        </button>\n\n        <button class=\"ind-btn ind-reset\" @click=\"zerarTurno\">\n          ZERAR\n        </button>\n      </div>\n    </div>\n\n    <!-- GÊMEO DIGITAL 3D INTEGRADO + CARD ÚLTIMA PEÇA (RESPONSIVO) -->\n    <div class=\"twin-grid\">\n      <div class=\"twin-viewport-wrap\">\n        <iframe\n          ref=\"twinFrame\"\n          :src=\"embedUrl\"\n          title=\"A.M.B.E.R. · Gêmeo Digital 3D da Esteira\"\n          class=\"twin3d-frame\"\n          loading=\"eager\"\n        ></iframe>\n      </div>\n\n      <div class=\"last-piece-card\" :style=\"{ borderColor: verdictBorder }\">\n        <div class=\"lp-eyebrow\">ÚLTIMA PEÇA LIDA</div>\n        <div class=\"lp-verdict\" :style=\"{ color: verdictColor }\">{{ ultimaLabel }}</div>\n\n        <div class=\"lp-icon-box\">\n          <svg v-if=\"tagInfo.valid\" viewBox=\"0 0 60 60\" width=\"54\" height=\"54\">\n            <circle v-if=\"tagInfo.shape === 'circle'\" cx=\"30\" cy=\"30\" r=\"20\" :fill=\"tagInfo.fill\" :stroke=\"tagInfo.stroke\" stroke-width=\"2.5\"/>\n            <rect v-else-if=\"tagInfo.shape === 'square'\" x=\"11\" y=\"11\" width=\"38\" height=\"38\" rx=\"4\" :fill=\"tagInfo.fill\" :stroke=\"tagInfo.stroke\" stroke-width=\"2.5\"/>\n            <polygon v-else points=\"30,8 52,48 8,48\" :fill=\"tagInfo.fill\" :stroke=\"tagInfo.stroke\" stroke-width=\"2.5\"/>\n          </svg>\n          <div v-else class=\"lp-empty\">---</div>\n        </div>\n\n        <div class=\"lp-name\">{{ nomePecaAmigavel }}</div>\n        <div class=\"lp-time mono\">{{ data.ultimaHora || '--:--:--' }}</div>\n\n        <div class=\"lp-divider\"></div>\n        <div class=\"lp-total\">Total: <strong>{{ data.total ?? 0 }}</strong> peça(s)</div>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { alarmPulse: false, lastTotal: null };\n  },\n  watch: {\n    msg: {\n      immediate: true,\n      handler(newMsg) {\n        const p = newMsg && newMsg.payload ? newMsg.payload : null;\n        if (!p) return;\n        const tot = Number(p.total ?? 0);\n        if (tot === 0) {\n          this.postToTwin({ type: 'CLEAR_PIECES' });\n        }\n        if (this.lastTotal !== null && tot > this.lastTotal) {\n          const isReject = p.ultimaPeca === 'NAO_CONFORME';\n          this.postToTwin({ type: 'INSPECTION_RESULT', isReject });\n          if (isReject) {\n            this.alarmPulse = true;\n            setTimeout(() => { this.alarmPulse = false; }, 1600);\n          }\n        }\n        this.lastTotal = tot;\n      }\n    }\n  },\n  computed: {\n    data() { return (this.msg && this.msg.payload) ? this.msg.payload : {}; },\n    esteira() { return this.data.esteira || 'PARADA_MANUAL'; },\n    baseHost() {\n      return (typeof window !== 'undefined' && window.location && window.location.hostname)\n        ? window.location.hostname\n        : 'localhost';\n    },\n    embedUrl() { return 'http://' + this.baseHost + ':8085/?embed=1&v=2.19'; },\n    statusTitulo() {\n      if (this.esteira === 'PARADA_DEFEITO') return 'INTERTRAVAMENTO — PEÇA NÃO CONFORME';\n      if (this.esteira === 'PARADA_MANUAL') return 'PARADA OPERACIONAL';\n      return 'LINHA EM OPERAÇÃO';\n    },\n    statusDetalhe() {\n      if (this.esteira === 'PARADA_DEFEITO') return 'Remova a peça não conforme da esteira e pressione INICIAR para liberar.';\n      if (this.esteira === 'PARADA_MANUAL') return 'Linha parada pelo operador. Pressione INICIAR para retomar.';\n      return 'Inspeção visual ativa. Peças lidas via MQTT aparecem na câmera CAM-01 em tempo real.';\n    },\n    ultimaLabel() {\n      if (this.data.ultimaPeca === 'CONFORME') return 'CONFORME';\n      if (this.data.ultimaPeca === 'NAO_CONFORME') return 'NÃO CONFORME';\n      return 'AGUARDANDO';\n    },\n    verdictBorder() {\n      if (this.data.ultimaPeca === 'CONFORME') return '#22c55e';\n      if (this.data.ultimaPeca === 'NAO_CONFORME') return '#ef4444';\n      return '#232b36';\n    },\n    verdictColor() {\n      if (this.data.ultimaPeca === 'CONFORME') return '#4ade80';\n      if (this.data.ultimaPeca === 'NAO_CONFORME') return '#f87171';\n      return '#94a3b8';\n    },\n    tagInfo() {\n      const t = String(this.data.ultimaTag || '').toLowerCase();\n      const parts = t.split('-');\n      const colorMap = {\n        white: { fill: '#f8fafc', stroke: '#94a3b8', nomeCor: 'Branco' },\n        black: { fill: '#0f172a', stroke: '#cbd5e1', nomeCor: 'Preto' },\n        red: { fill: '#ef4444', stroke: '#fca5a5', nomeCor: 'Vermelho' }\n      };\n      const shapeMap = { circle: 'Círculo', square: 'Quadrado', triangle: 'Triângulo' };\n      const c = colorMap[parts[0]];\n      const s = shapeMap[parts[1]];\n      if (!c || !s) return { valid: false };\n      return { valid: true, shape: parts[1], fill: c.fill, stroke: c.stroke, nome: s + ' ' + c.nomeCor };\n    },\n    nomePecaAmigavel() {\n      return this.tagInfo.valid ? this.tagInfo.nome : 'Nenhuma leitura';\n    }\n  },\n  methods: {\n    postToTwin(message) {\n      try {\n        const frame = this.$refs.twinFrame;\n        if (frame && frame.contentWindow) {\n          frame.contentWindow.postMessage(message, '*');\n        }\n      } catch (e) {}\n    },\n    enviarCmd(cmd) {\n      this.send({ topic: 'cmd_esteira', payload: cmd });\n    },\n    zerarTurno() {\n      if (window.__AMBER_AUDIO__) window.__AMBER_AUDIO__.playClear();\n      this.postToTwin({ type: 'CLEAR_PIECES' });\n      this.send({ topic: 'cmd_reset', payload: 'RESET' });\n    }\n  }\n}\n</script>\n\n<style scoped>\n.scada-shell {\n  display: flex; flex-direction: column; gap: 12px;\n  padding: 14px 16px; border-radius: 6px;\n  background: linear-gradient(160deg, #11161d 0%, #161c25 100%);\n  border: 1px solid #232b36;\n  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);\n  transition: border-color 0.25s ease, box-shadow 0.25s ease;\n}\n.state-stop { border-color: rgba(239, 68, 68, 0.45); background: linear-gradient(160deg, #1e1116 0%, #14131c 100%); }\n.alarm-pulse { animation: faultAlarm 0.55s ease 3; }\n@keyframes faultAlarm {\n  0%, 100% { box-shadow: 0 0 0 rgba(239, 68, 68, 0); border-color: rgba(239, 68, 68, 0.55); }\n  50% { box-shadow: 0 0 26px rgba(239, 68, 68, 0.42); border-color: #ef4444; }\n}\n\n.top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }\n.status-left { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px; }\n.led { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }\n.led-green { background: #22c55e; box-shadow: 0 0 12px rgba(34, 197, 94, 0.8); }\n.led-red { background: #ef4444; box-shadow: 0 0 12px rgba(239, 68, 68, 0.85); animation: pulse 1s infinite; }\n@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }\n\n.eyebrow { font-size: 10px; letter-spacing: 1.6px; color: #ff6b1a; font-weight: 700; }\n.main-title { font-size: 19px; font-weight: 800; color: #f8fafc; letter-spacing: 0.3px; margin-top: 2px; }\n.sub-title { font-size: 12px; color: #94a3b8; margin-top: 2px; }\n\n.controls-bezel {\n  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;\n  background: #080c12; border: 1px solid #232b36; border-radius: 6px;\n  padding: 6px; box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);\n}\n.ind-btn {\n  display: inline-flex; align-items: center; gap: 9px;\n  border-radius: 4px; padding: 9px 16px;\n  font-size: 11px; font-weight: 800; letter-spacing: 0.8px; cursor: pointer;\n  border: 1px solid #33465c; outline: none;\n  background: linear-gradient(180deg, #1b2635 0%, #111822 100%);\n  color: #cbd5e1;\n  box-shadow: 0 2px 0 #06090d, inset 0 1px 0 rgba(255,255,255,0.08);\n  transition: all 0.12s ease;\n}\n.ind-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #06090d; }\n.btn-led { width: 4px; height: 14px; border-radius: 1px; background: #475569; }\n.btn-led-o { width: 11px; height: 11px; border-radius: 50%; border: 2.2px solid #475569; background: transparent; box-sizing: border-box; }\n\n.ind-start:hover { border-color: #22c55e; color: #ffffff; }\n.ind-start.pressed {\n  background: linear-gradient(180deg, #16a34a 0%, #146c35 100%);\n  border-color: #4ade80; color: #ffffff; transform: translateY(1px);\n  box-shadow: 0 1px 0 #052e16, inset 0 1px 4px rgba(0,0,0,0.3), 0 0 14px rgba(34,197,94,0.3);\n}\n.ind-start.pressed .btn-led { background: #dcfce7; box-shadow: 0 0 8px #ffffff; }\n\n.ind-stop:hover { border-color: #ef4444; color: #ffffff; }\n.ind-stop.pressed {\n  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);\n  border-color: #f87171; color: #ffffff; transform: translateY(1px);\n  box-shadow: 0 1px 0 #450a0a, inset 0 1px 4px rgba(0,0,0,0.3), 0 0 14px rgba(239,68,68,0.3);\n}\n.ind-stop.pressed .btn-led-o { border-color: #fee2e2; box-shadow: 0 0 8px rgba(255,255,255,0.85); }\n\n.ind-reset { padding: 9px 13px; border-color: #28384a; color: #7e93ab; }\n.ind-reset:hover { border-color: #ff6b1a; color: #ff6b1a; }\n\n.twin-grid { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 12px; align-items: stretch; }\n@media (max-width: 820px) { .twin-grid { grid-template-columns: 1fr; } }\n\n.twin-viewport-wrap {\n  width: 100%; border: 1px solid #232b36; border-radius: 6px;\n  overflow: hidden; background: #0b0e13; min-height: 360px;\n}\n.twin3d-frame { width: 100%; height: clamp(360px, 48vh, 520px); border: 0; display: block; background: #0b0e13; }\n\n.last-piece-card {\n  display: flex; flex-direction: column; align-items: center; justify-content: center;\n  gap: 8px; padding: 16px 12px; background: #0f141c;\n  border: 1.5px solid #232b36; border-radius: 6px; text-align: center;\n}\n.lp-eyebrow { font-size: 9.5px; font-weight: 700; letter-spacing: 1px; color: #7e93ab; }\n.lp-verdict { font-size: 14px; font-weight: 800; letter-spacing: 0.4px; }\n.lp-icon-box {\n  width: 72px; height: 72px; display: grid; place-items: center;\n  background: #141b25; border: 1px solid #232b36; border-radius: 8px; margin: 4px 0;\n}\n.lp-empty { font-size: 14px; color: #64748b; font-weight: 700; }\n.lp-name { font-size: 12.5px; font-weight: 700; color: #ff6b1a; }\n.lp-time { font-size: 11px; color: #94a3b8; }\n.lp-divider { width: 100%; height: 1px; background: #232b36; margin: 4px 0; }\n.lp-total { font-size: 11.5px; color: #cbd5e1; }\n.lp-total strong { color: #f8fafc; }\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 960,
+    "y": 80,
+    "wires": [
+      [
+        "fn_scada_core"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_kpis",
+    "type": "ui-template",
+    "z": "tab_scada",
+    "group": "grp_kpis",
+    "page": "",
+    "ui": "",
+    "name": "Cards de KPIs SCADA",
+    "order": 1,
+    "width": "12",
+    "height": "0",
+    "head": "",
+    "format": "<template>\n  <div class=\"exec-grid\" :class=\"{ 'kpi-flash': flash }\">\n    <div class=\"hero-card\">\n      <div class=\"hero-top\">\n        <span class=\"hero-label\">ÍNDICE DE CONFORMIDADE</span>\n        <span class=\"hero-badge\" :class=\"qualidadeClass\">{{ qualidadeStatus }}</span>\n      </div>\n      <div class=\"hero-number\" :class=\"{ 'num-pop': flash }\">{{ aprovacao.toFixed(1) }}<span>%</span></div>\n      <div class=\"progress-track\">\n        <div class=\"progress-fill\" :style=\"{ width: aprovacao + '%', background: barColor }\"></div>\n      </div>\n      <div class=\"hero-foot\">\n        <span><strong>{{ d.conformes ?? 0 }}</strong> conformes de <strong>{{ d.total ?? 0 }}</strong> peças</span>\n        <span class=\"mono\">Rejeição: {{ (d.taxaRejeito ?? 0).toFixed(1) }}%</span>\n      </div>\n    </div>\n\n    <div class=\"metrics-panel\">\n      <div class=\"metric-row\">\n        <div class=\"metric-cell\">\n          <div class=\"m-label\">TOTAL INSPECIONADO</div>\n          <div class=\"m-val cyan\" :class=\"{ 'num-pop': flash }\">{{ d.total ?? 0 }}</div>\n          <div class=\"m-sub\">peças contabilizadas no turno</div>\n        </div>\n\n        <div class=\"metric-cell\">\n          <div class=\"m-label\">CONFORMES vs. NÃO CONFORMES</div>\n          <div class=\"split-nums\">\n            <span class=\"ok-num\">{{ d.conformes ?? 0 }} Conformes</span>\n            <span class=\"sep\">/</span>\n            <span class=\"nok-num\">{{ d.naoConformes ?? 0 }} Reprovadas</span>\n          </div>\n          <div class=\"split-bar\">\n            <div class=\"split-ok\" :style=\"{ width: aprovacao + '%' }\"></div>\n          </div>\n        </div>\n      </div>\n\n      <div class=\"metric-divider\"></div>\n\n      <div class=\"metric-row\">\n        <div class=\"metric-cell\">\n          <div class=\"m-label\">PARADAS POR NÃO CONFORMIDADE</div>\n          <div class=\"m-val fault\" :class=\"{ 'num-pop': flash }\">{{ d.paradasDefeito ?? 0 }}</div>\n          <div class=\"m-sub\">intertravamentos acionados</div>\n        </div>\n\n        <div class=\"metric-cell\">\n          <div class=\"m-label\">CADÊNCIA DA LINHA</div>\n          <div class=\"m-val\">{{ d.pecasPorMinuto ?? 0 }} <span class=\"m-unit\">peças/min</span></div>\n          <div class=\"m-sub mono\">última leitura: {{ d.ultimaHora || '--:--:--' }}</div>\n        </div>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { flash: false, lastTotal: null };\n  },\n  watch: {\n    'd.total'(val) {\n      if (this.lastTotal !== null && val !== this.lastTotal) {\n        this.flash = true;\n        setTimeout(() => { this.flash = false; }, 450);\n      }\n      this.lastTotal = val;\n    }\n  },\n  computed: {\n    d() { return (this.msg && this.msg.payload) ? this.msg.payload : {}; },\n    aprovacao() { return Number(this.d.taxaAprovacao ?? 100); },\n    qualidadeStatus() {\n      if ((this.d.total ?? 0) === 0) return 'AGUARDANDO';\n      if (this.aprovacao >= 90) return 'DENTRO DA META';\n      if (this.aprovacao >= 75) return 'ATENÇÃO';\n      return 'CRÍTICO';\n    },\n    qualidadeClass() {\n      if ((this.d.total ?? 0) === 0) return 'hb-wait';\n      if (this.aprovacao >= 90) return 'hb-ok';\n      if (this.aprovacao >= 75) return 'hb-warn';\n      return 'hb-bad';\n    },\n    barColor() {\n      if (this.aprovacao >= 90) return 'linear-gradient(90deg, #ff6b1a, #22c55e)';\n      if (this.aprovacao >= 75) return 'linear-gradient(90deg, #ff6b1a, #94a3b8)';\n      return 'linear-gradient(90deg, #dc2626, #ef4444)';\n    }\n  }\n}\n</script>\n\n<style scoped>\n.exec-grid { display: grid; grid-template-columns: minmax(260px, 1.08fr) 2fr; gap: 12px; width: 100%; }\n@media (max-width: 780px) { .exec-grid { grid-template-columns: 1fr; } }\n\n.hero-card {\n  position: relative; overflow: hidden;\n  background: linear-gradient(155deg, rgba(16, 23, 34, 0.96) 0%, rgba(10, 14, 21, 0.98) 100%);\n  border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 18px 20px;\n  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);\n  transition: border-color 0.3s ease, box-shadow 0.3s ease;\n}\n.hero-card::after {\n  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;\n  background: linear-gradient(90deg, #ff6b1a, transparent 70%); opacity: 0.7;\n}\n.kpi-flash .hero-card, .kpi-flash .metrics-panel {\n  border-color: rgba(255, 107, 26, 0.52);\n  box-shadow: 0 0 20px rgba(255, 107, 26, 0.14);\n}\n.hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }\n.hero-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; color: #ff6b1a; }\n.hero-badge { font-size: 9.5px; font-weight: 800; padding: 3px 9px; border-radius: 4px; letter-spacing: 0.08em; }\n.hb-ok { background: rgba(34,197,94,0.14); color: #4ade80; border: 1px solid rgba(34,197,94,0.38); }\n.hb-warn { background: rgba(255,107,26,0.14); color: #ff9b54; border: 1px solid rgba(255,107,26,0.38); }\n.hb-bad { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.42); }\n.hb-wait { background: rgba(148,163,184,0.1); color: #94a3b8; border: 1px solid rgba(255,255,255,0.1); }\n\n.hero-number { font-size: 44px; font-weight: 700; color: #ffffff; line-height: 1; font-variant-numeric: tabular-nums; transition: transform 0.25s ease; }\n.hero-number span { font-size: 20px; color: #ff6b1a; margin-left: 3px; }\n.num-pop { transform: scale(1.04); }\n.progress-track { width: 100%; height: 7px; background: #070a0f; border-radius: 99px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.07); }\n.progress-fill { height: 100%; border-radius: 99px; transition: width 0.35s ease; }\n.hero-foot { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; }\n.hero-foot strong { color: #e2e8f0; }\n\n.metrics-panel {\n  background: linear-gradient(160deg, rgba(13, 18, 26, 0.96) 0%, rgba(9, 13, 19, 0.98) 100%);\n  border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 16px 20px;\n  display: flex; flex-direction: column; justify-content: space-between; gap: 14px;\n  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);\n  transition: border-color 0.3s ease, box-shadow 0.3s ease;\n}\n.metric-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }\n@media (max-width: 560px) { .metric-row { grid-template-columns: 1fr; } }\n.metric-divider { height: 1px; background: rgba(255, 255, 255, 0.06); width: 100%; }\n.metric-cell {\n  display: flex; flex-direction: column; gap: 4px;\n  padding: 6px 10px; border-radius: 6px; transition: background 0.16s ease;\n}\n.metric-cell:hover { background: rgba(255, 255, 255, 0.025); }\n.m-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.12em; color: #64748b; }\n.m-val { font-size: 27px; font-weight: 700; color: #ffffff; line-height: 1.15; font-variant-numeric: tabular-nums; transition: transform 0.25s ease; }\n.m-val.cyan { color: #ff6b1a; }\n.m-val.fault { color: #f87171; }\n.m-unit { font-size: 12px; font-weight: 600; color: #64748b; }\n.m-sub { font-size: 11px; color: #64748b; }\n\n.split-nums { display: flex; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 700; }\n.ok-num { color: #4ade80; }\n.nok-num { color: #f87171; }\n.sep { color: #334155; font-weight: 400; }\n.split-bar { width: 100%; height: 6px; background: rgba(239, 68, 68, 0.78); border-radius: 99px; overflow: hidden; margin-top: 6px; }\n.split-ok { height: 100%; background: linear-gradient(90deg, #16a34a, #4ade80); transition: width 0.35s ease; }\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 960,
+    "y": 130,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "chart_trend",
+    "type": "ui-chart",
+    "z": "tab_scada",
+    "group": "grp_trend",
+    "name": "Gráfico Tendência FPY (%)",
+    "label": "Evolução do Índice de Aprovação (%)",
+    "order": 1,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "Horário",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "Aprovação (%)",
+    "yAxisProperty": "payload",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "100",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 3,
+    "showLegend": true,
+    "removeOlder": "1",
+    "removeOlderUnit": "3600",
+    "removeOlderPoints": "80",
+    "colors": [
+      "#ff6b1a",
+      "#22c55e",
+      "#ef4444",
+      "#f59e0b"
+    ],
+    "textColor": [
+      "#cbd5e1"
+    ],
+    "textColorDefault": false,
+    "gridColor": [
+      "#223449"
+    ],
+    "gridColorDefault": false,
+    "width": "6",
+    "height": "5",
+    "className": "",
+    "interpolation": "linear",
+    "x": 970,
+    "y": 230,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "tpl_log",
+    "type": "ui-template",
+    "z": "tab_scada",
+    "group": "grp_log",
+    "page": "",
+    "ui": "",
+    "name": "Tabela Histórico de Inspeções",
+    "order": 1,
+    "width": "6",
+    "height": "0",
+    "head": "",
+    "format": "<template>\n  <div class=\"log-shell\">\n    <div class=\"log-toolbar\">\n      <div class=\"filter-pills\">\n        <button class=\"fp-btn\" :class=\"{ active: filtro === 'ALL' }\" @click=\"setFiltro('ALL')\">\n          Todas ({{ rows.length }})\n        </button>\n        <button class=\"fp-btn fp-ok\" :class=\"{ active: filtro === 'CONFORME' }\" @click=\"setFiltro('CONFORME')\">\n          Conformes ({{ countOk }})\n        </button>\n        <button class=\"fp-btn fp-nok\" :class=\"{ active: filtro === 'NAO_CONFORME' }\" @click=\"setFiltro('NAO_CONFORME')\">\n          Não Conformes ({{ countNok }})\n        </button>\n      </div>\n      <input\n        v-model=\"busca\"\n        class=\"log-search\"\n        type=\"text\"\n        placeholder=\"Buscar #seq, hora ou ação...\"\n      />\n    </div>\n\n    <div class=\"log-wrap\">\n      <table class=\"log-table\" v-if=\"filteredRows.length > 0\">\n        <thead>\n          <tr>\n            <th>#SEQ</th>\n            <th>HORÁRIO</th>\n            <th>CLASSIFICAÇÃO</th>\n            <th>AÇÃO DO SISTEMA</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr v-for=\"r in filteredRows\" :key=\"r.id\" :class=\"{ 'row-nok': r.status !== 'CONFORME' }\">\n            <td class=\"mono\">#{{ r.id }}</td>\n            <td class=\"mono\">{{ r.hora }}</td>\n            <td>\n              <span class=\"st-badge\" :class=\"r.status === 'CONFORME' ? 'st-ok' : 'st-nok'\">\n                {{ r.status === 'CONFORME' ? 'CONFORME' : 'NÃO CONFORME' }}\n              </span>\n            </td>\n            <td class=\"acao-cell\">{{ r.acao }}</td>\n          </tr>\n        </tbody>\n      </table>\n      <div v-else class=\"empty-log\">\n        {{ rows.length === 0 ? 'Aguardando primeira inspeção no turno atual...' : 'Nenhum registro corresponde ao filtro.' }}\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { filtro: 'ALL', busca: '' };\n  },\n  methods: {\n    setFiltro(f) { this.filtro = f; if (window.__AMBER_AUDIO__) window.__AMBER_AUDIO__.playSwitch(); }\n  },\n  computed: {\n    rows() {\n      return (this.msg && Array.isArray(this.msg.payload)) ? this.msg.payload : [];\n    },\n    countOk() {\n      return this.rows.filter(r => r.status === 'CONFORME').length;\n    },\n    countNok() {\n      return this.rows.filter(r => r.status !== 'CONFORME').length;\n    },\n    filteredRows() {\n      const q = this.busca.trim().toLowerCase();\n      return this.rows.filter(r => {\n        if (this.filtro === 'CONFORME' && r.status !== 'CONFORME') return false;\n        if (this.filtro === 'NAO_CONFORME' && r.status === 'CONFORME') return false;\n        if (!q) return true;\n        return String(r.id).includes(q) || String(r.hora || '').toLowerCase().includes(q) || String(r.acao || '').toLowerCase().includes(q);\n      });\n    }\n  }\n}\n</script>\n\n<style scoped>\n.log-shell { display: flex; flex-direction: column; gap: 8px; }\n.log-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }\n.filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }\n.fp-btn {\n  padding: 5px 10px; border-radius: 4px; font-size: 11px; font-weight: 700;\n  border: 1px solid #232b36; background: #0f141c; color: #94a3b8; cursor: pointer;\n  transition: all 0.15s ease;\n}\n.fp-btn:hover { border-color: #ff6b1a; color: #f8fafc; }\n.fp-btn.active { border-color: #ff6b1a; background: rgba(255, 107, 26, 0.14); color: #ff6b1a; }\n.fp-ok.active { border-color: #22c55e; background: rgba(34, 197, 94, 0.14); color: #4ade80; }\n.fp-nok.active { border-color: #ef4444; background: rgba(239, 68, 68, 0.16); color: #f87171; }\n.log-search {\n  background: #0a1017; border: 1px solid #232b36; border-radius: 4px;\n  padding: 5px 10px; color: #e2e8f0; font-size: 11.5px; min-width: 190px; outline: none;\n}\n.log-search:focus { border-color: #ff6b1a; }\n\n.log-wrap { max-height: 290px; overflow-y: auto; background: #0a1017; border: 1px solid #232b36; border-radius: 5px; }\n.log-table { width: 100%; border-collapse: collapse; font-size: 12px; }\n.log-table th {\n  position: sticky; top: 0; background: #101924; color: #ff6b1a;\n  font-size: 10px; font-weight: 700; letter-spacing: 0.9px; text-align: left;\n  padding: 9px 11px; border-bottom: 1px solid #232b36;\n}\n.log-table td { padding: 8px 11px; border-bottom: 1px solid #162230; color: #cbd5e1; }\n.log-table tr:hover td { background: rgba(255, 107, 26, 0.04); }\n.row-nok td:first-child { box-shadow: inset 3px 0 0 #ef4444; }\n.mono { font-family: monospace; color: #94a3b8; }\n.acao-cell { color: #e2e8f0; font-weight: 500; }\n.st-badge {\n  display: inline-block; padding: 2px 8px; border-radius: 3px;\n  font-size: 10px; font-weight: 800; letter-spacing: 0.4px;\n}\n.st-ok { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }\n.st-nok { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }\n.empty-log { padding: 26px; text-align: center; color: #64748b; font-size: 12px; }\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 970,
+    "y": 330,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "mqtt_out_comando",
+    "type": "mqtt out",
+    "z": "tab_scada",
+    "name": "MQTT OUT: linha/esteira/comando",
+    "topic": "linha/esteira/comando",
+    "qos": "1",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "mqtt_broker_local",
+    "x": 980,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "ui_notif_alarme",
+    "type": "ui-notification",
+    "z": "tab_scada",
+    "ui": "ui_base_scada",
+    "position": "top right",
+    "colorDefault": false,
+    "color": "#dc2626",
+    "displayTime": "5",
+    "showCountdown": true,
+    "outputs": 0,
+    "allowDismiss": true,
+    "dismissText": "OK",
+    "allowConfirm": false,
+    "confirmText": "Confirmar",
+    "raw": false,
+    "className": "",
+    "name": "Notificação SCADA",
+    "x": 940,
+    "y": 430,
+    "wires": []
+  },
+  {
+    "id": "tpl_mqtt_mon",
+    "type": "ui-template",
+    "z": "tab_scada",
+    "group": "grp_sim_mon",
+    "page": "",
+    "ui": "",
+    "name": "Monitor de Tráfego MQTT",
+    "order": 1,
+    "width": "6",
+    "height": "0",
+    "head": "",
+    "format": "<template>\n  <div class=\"mon-shell\">\n    <div class=\"mon-status-bar\">\n      <span class=\"mon-live\"><i class=\"live-dot\"></i> STREAM MQTT AO VIVO</span>\n      <span class=\"mon-count mono\">{{ logs.length }} evento(s)</span>\n    </div>\n    <div class=\"mon-wrap\">\n      <table class=\"mon-table\">\n        <thead>\n          <tr>\n            <th style=\"width: 78px\">HORA</th>\n            <th style=\"width: 52px\">DIR</th>\n            <th>TÓPICO</th>\n            <th>PAYLOAD</th>\n          </tr>\n        </thead>\n        <tbody>\n          <tr v-if=\"logs.length === 0\">\n            <td colspan=\"4\" class=\"empty\">Nenhuma mensagem MQTT trafegada ainda.</td>\n          </tr>\n          <tr v-for=\"(m, i) in logs\" :key=\"i\">\n            <td class=\"mono time-cell\">{{ m.hora }}</td>\n            <td>\n              <span class=\"dir\" :class=\"m.direcao === 'RX' ? 'dir-rx' : 'dir-tx'\">{{ m.direcao }}</span>\n            </td>\n            <td class=\"mono topic\">{{ m.topico }}</td>\n            <td class=\"mono payload\">{{ m.payload }}</td>\n          </tr>\n        </tbody>\n      </table>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  computed: {\n    logs() {\n      return (this.msg && Array.isArray(this.msg.payload)) ? this.msg.payload : [];\n    }\n  }\n}\n</script>\n\n<style scoped>\n.mon-shell { display: flex; flex-direction: column; gap: 8px; }\n.mon-status-bar { display: flex; justify-content: space-between; align-items: center; padding: 0 2px; }\n.mon-live {\n  display: inline-flex; align-items: center; gap: 6px;\n  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #94a3b8;\n}\n.live-dot { width: 6px; height: 6px; border-radius: 50%; background: #ff6b1a; box-shadow: 0 0 8px #ff6b1a; }\n.mon-count { font-size: 10.5px; color: #64748b; }\n\n.mon-wrap {\n  max-height: 310px; overflow-y: auto;\n  border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 7px; background: #070a0f;\n}\n.mon-table { width: 100%; border-collapse: collapse; font-size: 11.5px; color: #e2e8f0; }\n.mon-table th {\n  position: sticky; top: 0; background: #0d131d; color: #64748b;\n  text-align: left; padding: 9px 10px; font-size: 10px; letter-spacing: 0.1em;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.07);\n}\n.mon-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.04); vertical-align: top; }\n.mon-table tr:hover td { background: rgba(255, 107, 26, 0.04); }\n.time-cell { color: #64748b; }\n.topic { color: #ff6b1a; }\n.payload { color: #e2e8f0; font-weight: 600; word-break: break-word; }\n.empty { text-align: center; color: #64748b; padding: 26px !important; }\n.dir { display: inline-block; padding: 2px 6px; border-radius: 3px; font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; }\n.dir-rx { background: rgba(255, 107, 26, 0.15); color: #ff9b54; border: 1px solid rgba(255, 107, 26, 0.3); }\n.dir-tx { background: rgba(255, 255, 255, 0.07); color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.18); }\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 950,
+    "y": 480,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "tpl_sim_info",
+    "type": "ui-template",
+    "z": "tab_scada",
+    "group": "grp_sim_ctrl",
+    "page": "",
+    "ui": "",
+    "name": "Instruções Simulador",
+    "order": 1,
+    "width": "6",
+    "height": "0",
+    "head": "",
+    "format": "<template>\n  <div class=\"sim-info\">\n    <div class=\"si-head\">\n      <span class=\"si-title\">Simulação de Inspeção & Intertravamento</span>\n      <span class=\"si-broker mono\">ONLINE</span>\n    </div>\n    <p class=\"si-desc\">Dispare eventos de conformidade ou defeito para validar a resposta do painel SCADA, da esteira 3D e do atuador em tempo real.</p>\n    <div class=\"si-topics\">\n      <div class=\"si-row\">\n        <span class=\"si-tag\">INSPEÇÃO</span>\n        <code class=\"si-code\">linha/inspecao</code>\n        <span class=\"si-arrow\">→</span>\n        <span class=\"si-vals\"><code>conforme</code> / <code>nao_conforme</code></span>\n      </div>\n      <div class=\"si-row\">\n        <span class=\"si-tag\">ESTEIRA</span>\n        <code class=\"si-code\">linha/esteira/comando</code>\n        <span class=\"si-arrow\">→</span>\n        <span class=\"si-vals\"><code>LIGAR</code> / <code>PARAR</code></span>\n      </div>\n    </div>\n  </div>\n</template>\n\n<style scoped>\n.sim-info {\n  background: rgba(8, 12, 18, 0.85); border: 1px solid rgba(255, 255, 255, 0.07);\n  border-radius: 7px; padding: 13px 15px; display: flex; flex-direction: column; gap: 10px;\n}\n.si-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }\n.si-title { font-size: 12.5px; font-weight: 700; color: #f8fafc; }\n.si-broker {\n  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #4ade80; padding: 2px 8px; border-radius: 4px;\n  background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3);\n}\n.si-desc { margin: 0; font-size: 12px; color: #94a3b8; line-height: 1.45; }\n.si-topics { display: flex; flex-direction: column; gap: 6px; }\n.si-row {\n  display: flex; align-items: center; flex-wrap: wrap; gap: 7px;\n  padding: 6px 9px; border-radius: 5px; background: rgba(255, 255, 255, 0.02);\n  border: 1px solid rgba(255, 255, 255, 0.05); font-size: 11.5px;\n}\n.si-tag { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; color: #64748b; min-width: 66px; }\n.si-code { color: #ff6b1a; background: rgba(255, 107, 26, 0.08); padding: 1px 6px; border-radius: 3px; font-size: 11px; }\n.si-arrow { color: #475569; }\n.si-vals { color: #94a3b8; }\n.si-vals code { color: #e2e8f0; background: rgba(255, 255, 255, 0.06); padding: 1px 5px; border-radius: 3px; font-size: 11px; }\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 150,
+    "y": 530,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "btn_sim_ok",
+    "type": "ui-button",
+    "z": "tab_scada",
+    "group": "grp_sim_ctrl",
+    "name": "Simular Conforme",
+    "label": "Simular Peça Conforme",
+    "order": 2,
+    "width": "3",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "Publica 'conforme' no tópico linha/inspecao",
+    "color": "#ffffff",
+    "bgcolor": "",
+    "className": "amber-btn-ok",
+    "icon": "check-circle",
+    "iconPosition": "left",
+    "payload": "conforme",
+    "payloadType": "str",
+    "topic": "linha/inspecao",
+    "topicType": "str",
+    "buttonColor": "#16a34a",
+    "textColor": "#ffffff",
+    "iconColor": "#ffffff",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 150,
+    "y": 590,
+    "wires": [
+      [
+        "mqtt_out_sim"
+      ]
+    ]
+  },
+  {
+    "id": "btn_sim_nok",
+    "type": "ui-button",
+    "z": "tab_scada",
+    "group": "grp_sim_ctrl",
+    "name": "Simular Não Conforme",
+    "label": "Simular Peça Defeituosa",
+    "order": 3,
+    "width": "3",
+    "height": "1",
+    "emulateClick": false,
+    "tooltip": "Publica 'nao_conforme' no tópico linha/inspecao",
+    "color": "#ffffff",
+    "bgcolor": "",
+    "className": "amber-btn-nok",
+    "icon": "alert-circle",
+    "iconPosition": "left",
+    "payload": "nao_conforme",
+    "payloadType": "str",
+    "topic": "linha/inspecao",
+    "topicType": "str",
+    "buttonColor": "#dc2626",
+    "textColor": "#ffffff",
+    "iconColor": "#ffffff",
+    "enableClick": true,
+    "enablePointerdown": false,
+    "pointerdownPayload": "",
+    "pointerdownPayloadType": "str",
+    "enablePointerup": false,
+    "pointerupPayload": "",
+    "pointerupPayloadType": "str",
+    "x": 160,
+    "y": 650,
+    "wires": [
+      [
+        "mqtt_out_sim"
+      ]
+    ]
+  },
+  {
+    "id": "sw_sim_auto",
+    "type": "ui-switch",
+    "z": "tab_scada",
+    "name": "Switch Simulação Automática",
+    "label": "Ciclo Automático (a cada 3s — pausa no intertravamento)",
+    "group": "grp_sim_ctrl",
+    "order": 4,
+    "width": "6",
+    "height": "1",
+    "passthru": false,
+    "decouple": false,
+    "topic": "sim_auto",
+    "topicType": "str",
+    "style": "",
+    "className": "",
+    "layout": "row-spread",
+    "clickableArea": "switch",
+    "onvalue": "true",
+    "onvalueType": "bool",
+    "onicon": "",
+    "oncolor": "#22c55e",
+    "offvalue": "false",
+    "offvalueType": "bool",
+    "officon": "",
+    "offcolor": "#64748b",
+    "x": 180,
+    "y": 710,
+    "wires": [
+      [
+        "fn_sim_toggle"
+      ]
+    ]
+  },
+  {
+    "id": "fn_sim_toggle",
+    "type": "function",
+    "z": "tab_scada",
+    "name": "Salvar Flag Simulação Auto",
+    "func": "flow.set('sim_auto', Boolean(msg.payload));\nreturn null;",
+    "outputs": 0,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 710,
+    "wires": []
+  },
+  {
+    "id": "inj_sim_tick",
+    "type": "inject",
+    "z": "tab_scada",
+    "name": "Tick Simulação (3s)",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "3",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 770,
+    "wires": [
+      [
+        "fn_sim_gen"
+      ]
+    ]
+  },
+  {
+    "id": "fn_sim_gen",
+    "type": "function",
+    "z": "tab_scada",
+    "name": "Gerar Peça Aleatória (se Rodando)",
+    "func": "const ativo = flow.get('sim_auto') === true;\nif (!ativo) return null;\n\nconst scada = flow.get('scada');\nif (scada && scada.esteira !== 'RODANDO') {\n    return null;\n}\n\n// 82% conforme, 18% nao_conforme\nconst resultado = Math.random() < 0.82 ? 'conforme' : 'nao_conforme';\nreturn {\n    topic: 'linha/inspecao',\n    payload: resultado\n};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 430,
+    "y": 770,
+    "wires": [
+      [
+        "mqtt_out_sim"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_out_sim",
+    "type": "mqtt out",
+    "z": "tab_scada",
+    "name": "MQTT OUT (Simulador -> linha/inspecao)",
+    "topic": "linha/inspecao",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "mqtt_broker_local",
+    "x": 720,
+    "y": 650,
+    "wires": []
+  },
+  {
+    "id": "grp_filtro",
+    "type": "ui-group",
+    "name": "Filtro de Peças Permitidas",
+    "page": "page_scada",
+    "width": "12",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "mqtt_in_visao",
+    "type": "mqtt in",
+    "z": "tab_scada",
+    "name": "MQTT IN: linha/visao",
+    "topic": "linha/visao",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "mqtt_broker_local",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 150,
+    "y": 50,
+    "wires": [
+      [
+        "fn_scada_core"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_filtro",
+    "type": "ui-template",
+    "z": "tab_scada",
+    "group": "grp_filtro",
+    "page": "",
+    "ui": "",
+    "name": "Filtro Modular de Qualidade",
+    "order": 1,
+    "width": "12",
+    "height": "0",
+    "head": "",
+    "format": "<template>\n  <div class=\"filtro-wrap\">\n    <div class=\"filtro-top\">\n      <div class=\"modo-tabs\">\n        <button\n          class=\"modo-btn\"\n          :class=\"{ active: local.modo === 'combinado' }\"\n          @click=\"setModo('combinado')\"\n        >\n          Cor e Formato\n        </button>\n        <button\n          class=\"modo-btn\"\n          :class=\"{ active: local.modo === 'personalizado' }\"\n          @click=\"setModo('personalizado')\"\n        >\n          Peças Específicas\n        </button>\n      </div>\n\n      <div class=\"rule-summary\">\n        <span class=\"st-label\">REGRA ATIVA:</span>\n        <span class=\"rule-chip\">{{ resumoRegra }}</span>\n      </div>\n    </div>\n\n    <!-- MODO PADRÃO: COR + FORMATO JUNTOS (6 OPÇÕES, SELEÇÃO MÚLTIPLA) -->\n    <div v-if=\"local.modo === 'combinado'\" class=\"panel-box\">\n      <div class=\"combo-grid\">\n        <div class=\"combo-col\">\n          <div class=\"panel-hint\"><strong>CORES PERMITIDAS</strong> (múltipla seleção)</div>\n          <div class=\"cards-col\">\n            <button\n              v-for=\"c in coresDisp\"\n              :key=\"c.id\"\n              class=\"visual-card\"\n              :class=\"{ selected: local.cores.includes(c.id) }\"\n              @click=\"toggleItem('cores', c.id)\"\n            >\n              <span class=\"color-swatch\" :style=\"{ background: c.hex, borderColor: c.border }\"></span>\n              <span class=\"vc-title\">{{ c.nome }}</span>\n              <span class=\"vc-badge\">\n                <svg v-if=\"!local.cores.includes(c.id)\" viewBox=\"0 0 16 16\" width=\"11\" height=\"11\" fill=\"currentColor\"><path d=\"M4.5 7V5a3.5 3.5 0 1 1 7 0v2h1a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1zm1.5 0h4V5a2 2 0 1 0-4 0v2z\"/></svg>\n                <svg v-else viewBox=\"0 0 16 16\" width=\"11\" height=\"11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3.2 8.5 6.5 11.8 12.8 4.5\"/></svg>\n                {{ local.cores.includes(c.id) ? 'OK' : 'BLOQ' }}\n              </span>\n            </button>\n          </div>\n        </div>\n\n        <div class=\"combo-col\">\n          <div class=\"panel-hint\"><strong>FORMATOS PERMITIDOS</strong> (múltipla seleção)</div>\n          <div class=\"cards-col\">\n            <button\n              v-for=\"f in formatosDisp\"\n              :key=\"f.id\"\n              class=\"visual-card\"\n              :class=\"{ selected: local.formatos.includes(f.id) }\"\n              @click=\"toggleItem('formatos', f.id)\"\n            >\n              <svg viewBox=\"0 0 36 36\" width=\"26\" height=\"26\">\n                <circle v-if=\"f.id === 'circle'\" cx=\"18\" cy=\"18\" r=\"11.5\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.4\"/>\n                <rect v-else-if=\"f.id === 'square'\" x=\"6.5\" y=\"6.5\" width=\"23\" height=\"23\" rx=\"2.5\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.4\"/>\n                <polygon v-else points=\"18,5 30.5,29.5 5.5,29.5\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/>\n              </svg>\n              <span class=\"vc-title\">{{ f.nome }}</span>\n              <span class=\"vc-badge\">\n                <svg v-if=\"!local.formatos.includes(f.id)\" viewBox=\"0 0 16 16\" width=\"11\" height=\"11\" fill=\"currentColor\"><path d=\"M4.5 7V5a3.5 3.5 0 1 1 7 0v2h1a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1zm1.5 0h4V5a2 2 0 1 0-4 0v2z\"/></svg>\n                <svg v-else viewBox=\"0 0 16 16\" width=\"11\" height=\"11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3.2 8.5 6.5 11.8 12.8 4.5\"/></svg>\n                {{ local.formatos.includes(f.id) ? 'OK' : 'BLOQ' }}\n              </span>\n            </button>\n          </div>\n        </div>\n      </div>\n    </div>\n\n    <!-- MODO PERSONALIZADO: 9 PEÇAS ESPECÍFICAS -->\n    <div v-if=\"local.modo === 'personalizado'\" class=\"panel-box\">\n      <div class=\"panel-head-row\">\n        <div class=\"panel-hint\">Escolha exatamente quais das <strong>9 PEÇAS</strong> passam (verde = conforme | vermelho = bloqueia a linha):</div>\n        <div class=\"quick-actions\">\n          <button class=\"mini-btn\" @click=\"marcarTodas\">Marcar Todas</button>\n          <button class=\"mini-btn\" @click=\"limparTodas\">Limpar</button>\n        </div>\n      </div>\n      <div class=\"tags-grid\">\n        <button\n          v-for=\"t in todasTags\"\n          :key=\"t.id\"\n          class=\"piece-card\"\n          :class=\"{ selected: local.personalizadas.includes(t.id) }\"\n          @click=\"toggleItem('personalizadas', t.id)\"\n        >\n          <svg viewBox=\"0 0 40 40\" width=\"32\" height=\"32\">\n            <circle v-if=\"t.shape === 'circle'\" cx=\"20\" cy=\"20\" r=\"14\" :fill=\"t.fill\" :stroke=\"t.stroke\" stroke-width=\"2.5\"/>\n            <rect v-else-if=\"t.shape === 'square'\" x=\"6\" y=\"6\" width=\"28\" height=\"28\" rx=\"3\" :fill=\"t.fill\" :stroke=\"t.stroke\" stroke-width=\"2.5\"/>\n            <polygon v-else points=\"20,5 35,34 5,34\" :fill=\"t.fill\" :stroke=\"t.stroke\" stroke-width=\"2.5\"/>\n          </svg>\n          <div class=\"pc-text\">\n            <span class=\"pc-title\">{{ t.label }}</span>\n            <span class=\"pc-code\">{{ t.id }}</span>\n          </div>\n          <span class=\"vc-badge\">\n            <svg v-if=\"!local.personalizadas.includes(t.id)\" viewBox=\"0 0 16 16\" width=\"11\" height=\"11\" fill=\"currentColor\"><path d=\"M4.5 7V5a3.5 3.5 0 1 1 7 0v2h1a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1zm1.5 0h4V5a2 2 0 1 0-4 0v2z\"/></svg>\n                <svg v-else viewBox=\"0 0 16 16\" width=\"11\" height=\"11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"3.2 8.5 6.5 11.8 12.8 4.5\"/></svg>\n            {{ local.personalizadas.includes(t.id) ? 'OK' : 'BLOQ' }}\n          </span>\n        </button>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      coresDisp: [\n        { id: 'white', nome: 'Branco', hex: '#f8fafc', border: '#94a3b8' },\n        { id: 'black', nome: 'Preto', hex: '#0f172a', border: '#cbd5e1' },\n        { id: 'red', nome: 'Vermelho', hex: '#ef4444', border: '#fca5a5' }\n      ],\n      formatosDisp: [\n        { id: 'circle', nome: 'Círculo' },\n        { id: 'square', nome: 'Quadrado' },\n        { id: 'triangle', nome: 'Triângulo' }\n      ],\n      todasTags: [\n        { id: 'white-circle', label: 'Círculo Branco', shape: 'circle', fill: '#f8fafc', stroke: '#94a3b8' },\n        { id: 'white-square', label: 'Quadrado Branco', shape: 'square', fill: '#f8fafc', stroke: '#94a3b8' },\n        { id: 'white-triangle', label: 'Triângulo Branco', shape: 'triangle', fill: '#f8fafc', stroke: '#94a3b8' },\n        { id: 'black-circle', label: 'Círculo Preto', shape: 'circle', fill: '#0f172a', stroke: '#cbd5e1' },\n        { id: 'black-square', label: 'Quadrado Preto', shape: 'square', fill: '#0f172a', stroke: '#cbd5e1' },\n        { id: 'black-triangle', label: 'Triângulo Preto', shape: 'triangle', fill: '#0f172a', stroke: '#cbd5e1' },\n        { id: 'red-circle', label: 'Círculo Vermelho', shape: 'circle', fill: '#ef4444', stroke: '#fca5a5' },\n        { id: 'red-square', label: 'Quadrado Vermelho', shape: 'square', fill: '#ef4444', stroke: '#fca5a5' },\n        { id: 'red-triangle', label: 'Triângulo Vermelho', shape: 'triangle', fill: '#ef4444', stroke: '#fca5a5' }\n      ],\n      local: {\n        modo: 'combinado',\n        cores: ['white'],\n        formatos: ['triangle'],\n        personalizadas: ['white-triangle']\n      },\n      ultimaTag: ''\n    };\n  },\n  computed: {\n    resumoRegra() {\n      const corPt = { white: 'Branco', black: 'Preto', red: 'Vermelho' };\n      const fmtPt = { circle: 'Círculo', square: 'Quadrado', triangle: 'Triângulo' };\n      if (this.local.modo === 'combinado') {\n        const cs = this.local.cores.length ? this.local.cores.map(c => corPt[c] || c).join(', ') : 'Nenhuma cor';\n        const fs = this.local.formatos.length ? this.local.formatos.map(f => fmtPt[f] || f).join(', ') : 'Nenhum formato';\n        return cs + '  •  ' + fs;\n      }\n      return this.local.personalizadas.length + ' de 9 peça(s) liberada(s)';\n    },\n    ultimaInfo() {\n      const t = String(this.ultimaTag || '').toLowerCase();\n      const parts = t.split('-');\n      const cmap = {\n        white: { fill: '#f8fafc', stroke: '#94a3b8' },\n        black: { fill: '#0f172a', stroke: '#cbd5e1' },\n        red: { fill: '#ef4444', stroke: '#fca5a5' }\n      };\n      if (!cmap[parts[0]] || !['circle', 'square', 'triangle'].includes(parts[1])) return { valid: false };\n      return { valid: true, shape: parts[1], fill: cmap[parts[0]].fill, stroke: cmap[parts[0]].stroke };\n    }\n  },\n  watch: {\n    msg(newMsg) {\n      if (!newMsg || !newMsg.payload) return;\n      const p = newMsg.payload;\n      if (p.filtro) {\n        const m = (p.filtro.modo === 'personalizado') ? 'personalizado' : 'combinado';\n        this.local = {\n          modo: m,\n          cores: Array.isArray(p.filtro.cores) ? [...p.filtro.cores] : ['white'],\n          formatos: Array.isArray(p.filtro.formatos) ? [...p.filtro.formatos] : ['triangle'],\n          personalizadas: Array.isArray(p.filtro.personalizadas) ? [...p.filtro.personalizadas] : ['white-triangle']\n        };\n      }\n      if (p.ultimaTag !== undefined) this.ultimaTag = p.ultimaTag;\n    }\n  },\n  methods: {\n    emitir() {\n      this.send({\n        topic: 'cfg_filtro',\n        payload: {\n          modo: this.local.modo,\n          cores: [...this.local.cores],\n          formatos: [...this.local.formatos],\n          personalizadas: [...this.local.personalizadas]\n        }\n      });\n    },\n    setModo(m) { this.local.modo = m; if (window.__AMBER_AUDIO__) window.__AMBER_AUDIO__.playSwitch(); this.emitir(); },\n    toggleItem(campo, val) {\n      const arr = this.local[campo];\n      const idx = arr.indexOf(val);\n      if (idx >= 0) {\n        arr.splice(idx, 1);\n        if (window.__AMBER_AUDIO__) window.__AMBER_AUDIO__.playBlock();\n      } else {\n        arr.push(val);\n        if (window.__AMBER_AUDIO__) window.__AMBER_AUDIO__.playAllow();\n      }\n      this.emitir();\n    },\n    marcarTodas() { this.local.personalizadas = this.todasTags.map(t => t.id); if (window.__AMBER_AUDIO__) window.__AMBER_AUDIO__.playSelectAll(); this.emitir(); },\n    limparTodas() { this.local.personalizadas = []; if (window.__AMBER_AUDIO__) window.__AMBER_AUDIO__.playClear(); this.emitir(); }\n  }\n};\n</script>\n\n<style scoped>\n.filtro-wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; }\n.filtro-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }\n.modo-tabs {\n  display: inline-flex; background: #0b0e13; border: 1px solid #232b36;\n  border-radius: 5px; padding: 3px; gap: 4px;\n}\n.modo-btn {\n  background: transparent; color: #8da2b8; border: 1px solid transparent; outline: none;\n  padding: 7px 14px; border-radius: 3px; font-weight: 700; font-size: 11.5px; letter-spacing: 0.4px;\n  cursor: pointer; transition: all 0.14s ease;\n}\n.modo-btn.active {\n  background: linear-gradient(180deg, rgba(255, 107, 26, 0.22) 0%, rgba(217, 83, 15, 0.16) 100%);\n  color: #ff6b1a; border-color: rgba(255, 107, 26, 0.55);\n  box-shadow: 0 0 10px rgba(255, 107, 26, 0.15);\n}\n.rule-summary { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }\n.rule-chip { background: #0b0e13; border: 1px solid #232b36; color: #ff6b1a; padding: 5px 10px; border-radius: 4px; font-size: 11.5px; font-weight: 700; }\n.mini-preview {\n  display: flex; align-items: center; gap: 6px;\n  background: #0b0e13; border: 1px solid #232b36; padding: 3px 9px; border-radius: 4px;\n}\n.st-label { color: #7e93ab; font-weight: 700; font-size: 10px; letter-spacing: 0.9px; }\n.st-tag { color: #ff6b1a; font-family: monospace; font-weight: 700; font-size: 12px; }\n.st-rule { color: #cbd5e1; font-size: 11.5px; }\n.panel-box {\n  background: #0f131a; border: 1px solid #232b36; border-radius: 5px; padding: 11px 13px;\n  display: flex; flex-direction: column; gap: 12px;\n}\n.combo-grid { display: flex; flex-direction: column; gap: 12px; }\n@media (max-width: 720px) { .combo-grid { grid-template-columns: 1fr; } }\n.combo-col { display: flex; flex-direction: column; gap: 8px; }\n.cards-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n@media (max-width: 980px) { .cards-col { grid-template-columns: 1fr; } }\n\n.panel-head-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }\n.panel-hint { font-size: 11px; color: #94a3b8; letter-spacing: 0.4px; }\n.quick-actions { display: flex; gap: 6px; }\n.mini-btn {\n  background: rgba(14, 22, 32, 0.9); color: #cbd5e1; border: 1px solid rgba(255, 255, 255, 0.12); outline: none;\n  padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; cursor: pointer;\n  transition: all 0.14s ease;\n}\n.mini-btn:hover { border-color: #ff6b1a; color: #ffffff; background: rgba(255, 107, 26, 0.14); transform: translateY(-1px); }\n.mini-btn:active { transform: translateY(1px); }\n.tags-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }\n@media (max-width: 720px) { .tags-grid { grid-template-columns: 1fr; } }\n.visual-card, .piece-card {\n  display: flex; align-items: center; justify-content: space-between; gap: 8px;\n  background: linear-gradient(180deg, rgba(19, 27, 39, 0.85) 0%, rgba(11, 16, 24, 0.95) 100%);\n  color: #94a3b8; border: 1px solid rgba(255, 255, 255, 0.08); outline: none;\n  padding: 10px 12px; border-radius: 7px; cursor: pointer; text-align: left; transition: all 0.16s ease;\n}\n.visual-card:active, .piece-card:active { transform: scale(0.985); }\n.visual-card:hover, .piece-card:hover { border-color: #3b5570; color: #e2e8f0; }\n.visual-card.selected, .piece-card.selected {\n  background: linear-gradient(180deg, rgba(16, 185, 129, 0.18) 0%, rgba(6, 78, 59, 0.22) 100%);\n  color: #f8fafc; border-color: #22c55e;\n  box-shadow: 0 0 10px rgba(34, 197, 94, 0.14);\n}\n.color-swatch { width: 20px; height: 20px; border-radius: 3px; border: 1.5px solid; flex-shrink: 0; }\n.vc-title { font-size: 12.5px; font-weight: 700; color: inherit; flex: 1; }\n.pc-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }\n.pc-title { font-size: 12.5px; font-weight: 700; color: inherit; }\n.pc-code { font-size: 10px; font-family: monospace; color: #7e93ab; }\n.vc-badge {\n  display: inline-flex; align-items: center; gap: 4px;\n  font-size: 9.5px; font-weight: 800; padding: 3px 7px; border-radius: 3px; letter-spacing: 0.5px;\n  background: rgba(239, 68, 68, 0.12); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35);\n}\n.selected .vc-badge {\n  background: rgba(34, 197, 94, 0.22); color: #4ade80; border-color: #22c55e;\n}\n</style>",
+    "storeOutMessages": true,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 960,
+    "y": 430,
+    "wires": [
+      [
+        "fn_scada_core"
+      ]
+    ]
+  },
+  {
+    "id": "page_analytics",
+    "type": "ui-page",
+    "name": "Indicadores & Histórico",
+    "ui": "ui_base_scada",
+    "path": "/analytics",
+    "icon": "chart-box",
+    "layout": "grid",
+    "theme": "ui_theme_weg",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": "0",
+        "cols": "3"
+      },
+      {
+        "name": "Tablet",
+        "px": "576",
+        "cols": "6"
+      },
+      {
+        "name": "Small Desktop",
+        "px": "768",
+        "cols": "9"
+      },
+      {
+        "name": "Desktop",
+        "px": "1024",
+        "cols": "12"
+      }
+    ],
+    "order": 2,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "grp_lancar",
+    "type": "ui-group",
+    "name": "Lançamento Manual de Peças",
+    "page": "page_simulador",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "tpl_lancar",
+    "type": "ui-template",
+    "z": "tab_scada",
+    "group": "grp_lancar",
+    "page": "",
+    "ui": "",
+    "name": "Lançador Visual de Peças",
+    "order": 1,
+    "width": "12",
+    "height": "0",
+    "head": "",
+    "format": "<template>\n  <div class=\"launcher-wrap\">\n    <div class=\"selectors\">\n      <div class=\"sel-block\">\n        <span class=\"sel-label\">01 // COR DA PEÇA</span>\n        <div class=\"sel-row\">\n          <button\n            v-for=\"c in cores\"\n            :key=\"c.id\"\n            class=\"opt-btn\"\n            :class=\"{ active: cor === c.id }\"\n            @click=\"selectCor(c.id)\"\n          >\n            <span class=\"swatch\" :style=\"{ background: c.fill, borderColor: c.stroke }\"></span>\n            {{ c.nome }}\n          </button>\n        </div>\n      </div>\n\n      <div class=\"sel-block\">\n        <span class=\"sel-label\">02 // GEOMETRIA</span>\n        <div class=\"sel-row\">\n          <button\n            v-for=\"f in formatos\"\n            :key=\"f.id\"\n            class=\"opt-btn\"\n            :class=\"{ active: formato === f.id }\"\n            @click=\"selectFormato(f.id)\"\n          >\n            <svg viewBox=\"0 0 28 28\" width=\"18\" height=\"18\">\n              <circle v-if=\"f.id === 'circle'\" cx=\"14\" cy=\"14\" r=\"9\" fill=\"#ff6b1a\"/>\n              <rect v-else-if=\"f.id === 'square'\" x=\"5\" y=\"5\" width=\"18\" height=\"18\" rx=\"2\" fill=\"#ff6b1a\"/>\n              <polygon v-else points=\"14,4 24,23 4,23\" fill=\"#ff6b1a\"/>\n            </svg>\n            {{ f.nome }}\n          </button>\n        </div>\n      </div>\n    </div>\n\n    <div class=\"launch-preview\">\n      <div class=\"preview-box\">\n        <div class=\"pv-stage\">\n          <svg viewBox=\"0 0 48 48\" width=\"38\" height=\"38\">\n            <circle v-if=\"formato === 'circle'\" cx=\"24\" cy=\"24\" r=\"15\" :fill=\"corAtual.fill\" :stroke=\"corAtual.stroke\" stroke-width=\"2.5\"/>\n            <rect v-else-if=\"formato === 'square'\" x=\"9\" y=\"9\" width=\"30\" height=\"30\" rx=\"4\" :fill=\"corAtual.fill\" :stroke=\"corAtual.stroke\" stroke-width=\"2.5\"/>\n            <polygon v-else points=\"24,7 41,38 7,38\" :fill=\"corAtual.fill\" :stroke=\"corAtual.stroke\" stroke-width=\"2.5\"/>\n          </svg>\n        </div>\n        <div class=\"pv-txt\">\n          <span class=\"pv-title\">{{ nomeCompleto }}</span>\n          <span class=\"pv-tag\">{{ tagCompleta }}</span>\n        </div>\n      </div>\n\n      <button class=\"launch-btn\" @click=\"lancarPeca\">\n        <span class=\"launch-dot\"></span>\n        LANÇAR NA ESTEIRA\n      </button>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      cor: 'white',\n      formato: 'triangle',\n      cores: [\n        { id: 'white', nome: 'Branco', fill: '#f8fafc', stroke: '#94a3b8' },\n        { id: 'black', nome: 'Preto', fill: '#0f172a', stroke: '#cbd5e1' },\n        { id: 'red', nome: 'Vermelho', fill: '#ef4444', stroke: '#fca5a5' }\n      ],\n      formatos: [\n        { id: 'circle', nome: 'Círculo' },\n        { id: 'square', nome: 'Quadrado' },\n        { id: 'triangle', nome: 'Triângulo' }\n      ]\n    };\n  },\n  computed: {\n    corAtual() { return this.cores.find(c => c.id === this.cor) || this.cores[0]; },\n    formatoAtual() { return this.formatos.find(f => f.id === this.formato) || this.formatos[0]; },\n    tagCompleta() { return this.cor + '-' + this.formato; },\n    nomeCompleto() { return this.formatoAtual.nome + ' ' + this.corAtual.nome; }\n  },\n  methods: {\n    selectCor(id) {\n      this.cor = id;\n      if (window.__AMBER_AUDIO__) window.__AMBER_AUDIO__.playSwitch();\n    },\n    selectFormato(id) {\n      this.formato = id;\n      if (window.__AMBER_AUDIO__) window.__AMBER_AUDIO__.playSwitch();\n    },\n    lancarPeca() {\n      if (window.__AMBER_AUDIO__) window.__AMBER_AUDIO__.playLaunch();\n      const uid = 'sim-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);\n      this.send({\n        topic: 'linha/visao',\n        payload: {\n          timestamp: new Date().toISOString(),\n          id: uid,\n          class: this.tagCompleta\n        }\n      });\n    }\n  }\n};\n</script>\n\n<style scoped>\n.launcher-wrap {\n  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;\n  padding: 6px 2px;\n}\n.selectors { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }\n.sel-block { display: flex; flex-direction: column; gap: 7px; }\n.sel-label { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; letter-spacing: 0.14em; color: #64748b; }\n.sel-row { display: flex; flex-wrap: wrap; gap: 7px; }\n\n.opt-btn {\n  display: inline-flex; align-items: center; gap: 8px;\n  padding: 8px 13px; border-radius: 6px;\n  background: rgba(11, 15, 22, 0.9); border: 1px solid rgba(255, 255, 255, 0.08);\n  color: #94a3b8; font-size: 12px; font-weight: 600; cursor: pointer;\n  transition: all 0.15s ease;\n}\n.opt-btn:hover { border-color: rgba(255, 255, 255, 0.2); color: #f8fafc; transform: translateY(-1px); }\n.opt-btn.active {\n  background: linear-gradient(180deg, rgba(255, 107, 26, 0.16) 0%, rgba(255, 107, 26, 0.06) 100%);\n  border-color: #ff6b1a; color: #ffffff;\n  box-shadow: 0 0 14px rgba(255, 107, 26, 0.16);\n}\n.swatch { width: 15px; height: 15px; border-radius: 3px; border: 1.5px solid; }\n\n.launch-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }\n.preview-box {\n  display: flex; align-items: center; gap: 12px;\n  padding: 7px 14px 7px 8px; border-radius: 7px;\n  background: rgba(8, 12, 18, 0.9); border: 1px solid rgba(255, 255, 255, 0.08);\n}\n.pv-stage {\n  width: 44px; height: 44px; border-radius: 6px; display: grid; place-items: center;\n  background: radial-gradient(circle, rgba(255, 107, 26, 0.12), rgba(11, 15, 22, 0.9));\n  border: 1px solid rgba(255, 255, 255, 0.06);\n}\n.pv-txt { display: flex; flex-direction: column; gap: 2px; }\n.pv-title { font-size: 13px; font-weight: 700; color: #f8fafc; }\n.pv-tag { font-size: 10.5px; color: #ff6b1a; }\n\n.launch-btn {\n  display: inline-flex; align-items: center; gap: 9px;\n  padding: 13px 20px; border-radius: 7px; border: 1px solid rgba(255, 107, 26, 0.65);\n  background: linear-gradient(180deg, #ff8238 0%, #c94d0c 100%);\n  color: #1a0d02; font-size: 12px; font-weight: 800; letter-spacing: 0.09em; cursor: pointer;\n  box-shadow: 0 4px 18px rgba(255, 107, 26, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);\n  transition: all 0.14s ease;\n}\n.launch-btn:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 6px 22px rgba(255, 107, 26, 0.36); }\n.launch-btn:active { transform: translateY(1px); }\n.launch-dot { width: 7px; height: 7px; border-radius: 50%; background: #1a0d02; opacity: 0.7; }\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 160,
+    "y": 540,
+    "wires": [
+      [
+        "mqtt_out_visao"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_out_visao",
+    "type": "mqtt out",
+    "z": "tab_scada",
+    "name": "MQTT OUT: linha/visao",
+    "topic": "linha/visao",
+    "qos": "1",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "mqtt_broker_local",
+    "x": 420,
+    "y": 540,
+    "wires": []
+  },
+  {
+    "id": "grp_pecas_count",
+    "type": "ui-group",
+    "name": "Produção por Tipo de Peça",
+    "page": "page_analytics",
+    "width": "12",
+    "height": "1",
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "tpl_pecas_count",
+    "type": "ui-template",
+    "z": "tab_scada",
+    "group": "grp_pecas_count",
+    "page": "",
+    "ui": "",
+    "name": "Contagem por Tipo de Peça",
+    "order": 1,
+    "width": "12",
+    "height": "0",
+    "head": "",
+    "format": "<template>\n  <div class=\"count-grid\">\n    <div\n      v-for=\"t in todasTags\"\n      :key=\"t.id\"\n      class=\"count-card\"\n      :class=\"{ active: getCount(t.id) > 0 }\"\n    >\n      <div class=\"cc-top\">\n        <div class=\"cc-icon-box\">\n          <svg viewBox=\"0 0 36 36\" width=\"24\" height=\"24\">\n            <circle v-if=\"t.shape === 'circle'\" cx=\"18\" cy=\"18\" r=\"12\" :fill=\"t.fill\" :stroke=\"t.stroke\" stroke-width=\"2.2\"/>\n            <rect v-else-if=\"t.shape === 'square'\" x=\"6\" y=\"6\" width=\"24\" height=\"24\" rx=\"3\" :fill=\"t.fill\" :stroke=\"t.stroke\" stroke-width=\"2.2\"/>\n            <polygon v-else points=\"18,5 31,30 5,30\" :fill=\"t.fill\" :stroke=\"t.stroke\" stroke-width=\"2.2\"/>\n          </svg>\n        </div>\n        <div class=\"cc-info\">\n          <span class=\"cc-name\">{{ t.label }}</span>\n          <span class=\"cc-tag\">{{ t.id }}</span>\n        </div>\n        <div class=\"cc-right\">\n          <span class=\"cc-num\">{{ getCount(t.id) }}</span>\n          <span class=\"cc-pct\" v-if=\"totalGeral > 0 && getCount(t.id) > 0\">{{ getPct(t.id) }}%</span>\n        </div>\n      </div>\n      <div class=\"cc-bar-track\" v-if=\"totalGeral > 0 && getCount(t.id) > 0\">\n        <div class=\"cc-bar-fill\" :style=\"{ width: getPct(t.id) + '%' }\"></div>\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      todasTags: [\n        { id: 'white-circle', label: 'Círculo Branco', shape: 'circle', fill: '#f8fafc', stroke: '#94a3b8' },\n        { id: 'white-square', label: 'Quadrado Branco', shape: 'square', fill: '#f8fafc', stroke: '#94a3b8' },\n        { id: 'white-triangle', label: 'Triângulo Branco', shape: 'triangle', fill: '#f8fafc', stroke: '#94a3b8' },\n        { id: 'black-circle', label: 'Círculo Preto', shape: 'circle', fill: '#0f172a', stroke: '#cbd5e1' },\n        { id: 'black-square', label: 'Quadrado Preto', shape: 'square', fill: '#0f172a', stroke: '#cbd5e1' },\n        { id: 'black-triangle', label: 'Triângulo Preto', shape: 'triangle', fill: '#0f172a', stroke: '#cbd5e1' },\n        { id: 'red-circle', label: 'Círculo Vermelho', shape: 'circle', fill: '#ef4444', stroke: '#fca5a5' },\n        { id: 'red-square', label: 'Quadrado Vermelho', shape: 'square', fill: '#ef4444', stroke: '#fca5a5' },\n        { id: 'red-triangle', label: 'Triângulo Vermelho', shape: 'triangle', fill: '#ef4444', stroke: '#fca5a5' }\n      ]\n    };\n  },\n  computed: {\n    counts() {\n      return (this.msg && typeof this.msg.payload === 'object' && this.msg.payload) ? this.msg.payload : {};\n    },\n    totalGeral() {\n      return this.todasTags.reduce((acc, t) => acc + this.getCount(t.id), 0);\n    }\n  },\n  methods: {\n    getCount(id) {\n      return Number(this.counts[id] || 0);\n    },\n    getPct(id) {\n      if (this.totalGeral <= 0) return 0;\n      return Math.round((this.getCount(id) / this.totalGeral) * 100);\n    }\n  }\n};\n</script>\n\n<style scoped>\n.count-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; }\n@media (max-width: 780px) { .count-grid { grid-template-columns: 1fr; } }\n\n.count-card {\n  display: flex; flex-direction: column; gap: 8px;\n  background: rgba(11, 15, 22, 0.85);\n  border: 1px solid rgba(255, 255, 255, 0.07);\n  border-radius: 7px; padding: 11px 13px 9px;\n  transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease;\n}\n.count-card:hover {\n  transform: translateY(-1px);\n  border-color: rgba(255, 255, 255, 0.15);\n}\n.count-card.active {\n  background: linear-gradient(155deg, rgba(13, 25, 38, 0.92) 0%, rgba(10, 15, 23, 0.96) 100%);\n  border-color: rgba(255, 107, 26, 0.42);\n  box-shadow: 0 4px 16px rgba(255, 107, 26, 0.08);\n}\n.cc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }\n.cc-icon-box {\n  width: 36px; height: 36px; border-radius: 6px; display: grid; place-items: center;\n  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); flex-shrink: 0;\n}\n.cc-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }\n.cc-name { font-size: 12.5px; font-weight: 700; color: #e2e8f0; }\n.cc-tag { font-size: 10px; font-family: 'JetBrains Mono', monospace; color: #64748b; }\n.cc-right { display: flex; flex-direction: column; align-items: flex-end; min-width: 36px; }\n.cc-num { font-size: 19px; font-weight: 700; color: #475569; line-height: 1; font-variant-numeric: tabular-nums; }\n.count-card.active .cc-num { color: #ff6b1a; }\n.cc-pct { font-size: 9.5px; font-family: 'JetBrains Mono', monospace; color: #64748b; margin-top: 2px; }\n.cc-bar-track { width: 100%; height: 3px; background: rgba(255, 255, 255, 0.05); border-radius: 99px; overflow: hidden; }\n.cc-bar-fill { height: 100%; background: linear-gradient(90deg, #ff6b1a, #ff9b54); border-radius: 99px; transition: width 0.35s ease; }\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 960,
+    "y": 490,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "tpl_global_style",
+    "type": "ui-template",
+    "z": "tab_scada",
+    "group": "",
+    "page": "",
+    "ui": "ui_base_scada",
+    "name": "A.M.B.E.R. Global Theme & Shell CSS",
+    "order": 0,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap');\n\nhtml, body, .v-application, .nrdb-ui-page, .v-card, .v-btn, .v-list-item-title, svg text {\n  font-family: 'Space Grotesk', 'Segoe UI', sans-serif !important;\n}\n\ncode, pre, .mono, .st-tag, .pc-code, .cc-tag, .pv-tag, .hero-number, .m-val, .cc-num {\n  font-family: 'JetBrains Mono', 'Consolas', monospace !important;\n}\n\n/* === Subtle Industrial Precision Grid Canvas === */\n.v-main {\n  background-color: #080b10 !important;\n  background-image:\n    radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),\n    radial-gradient(circle at 18% 0%, rgba(255, 107, 26, 0.06), transparent 42%) !important;\n  background-size: 22px 22px, 100% 100% !important;\n}\n\n/* === Top Bar (v-app-bar) — Sleek Frosted Obsidian === */\n.v-app-bar {\n  background: rgba(10, 13, 19, 0.92) !important;\n  backdrop-filter: blur(14px) !important;\n  -webkit-backdrop-filter: blur(14px) !important;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;\n  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45) !important;\n}\n.v-app-bar::before {\n  content: '';\n  position: absolute;\n  top: 0; left: 0; right: 0; height: 1px;\n  background: linear-gradient(90deg, transparent 0%, rgba(255, 90, 31, 0.55) 14%, rgba(255, 255, 255, 0.14) 36%, transparent 100%);\n  pointer-events: none;\n}\n.v-app-bar .v-toolbar__content { padding-inline: 14px !important; }\n.v-app-bar-title { margin-inline-start: 4px !important; overflow: visible !important; }\n.v-app-bar-title .v-toolbar-title__placeholder {\n  font-size: 0 !important;\n  line-height: 0 !important;\n  display: flex !important;\n  align-items: center !important;\n}\n.v-app-bar-title #app-bar-title {\n  display: flex;\n  align-items: center;\n  font-size: 16px !important;\n  line-height: normal !important;\n}\n#app-bar-actions { display: flex; align-items: center; gap: 10px; }\n\n/* === Left Sidebar (v-navigation-drawer) === */\n.v-navigation-drawer {\n  background: linear-gradient(180deg, #0b0f16 0%, #080b10 100%) !important;\n  border-right: 1px solid rgba(255, 255, 255, 0.07) !important;\n  box-shadow: 8px 0 28px rgba(0, 0, 0, 0.35) !important;\n}\n.v-navigation-drawer__content {\n  display: flex !important;\n  flex-direction: column !important;\n  padding: 14px 10px 16px !important;\n}\n.v-navigation-drawer .v-list {\n  background: transparent !important;\n  padding: 0 !important;\n  display: flex;\n  flex-direction: column;\n  gap: 6px;\n}\n.v-navigation-drawer .v-list::before {\n  content: 'PAINEL DE CONTROLE';\n  display: block;\n  font-family: 'JetBrains Mono', monospace;\n  font-size: 9.5px;\n  font-weight: 700;\n  letter-spacing: 0.18em;\n  color: #475569;\n  padding: 4px 10px 8px;\n}\n.v-navigation-drawer .v-list-item {\n  border-radius: 7px !important;\n  min-height: 44px !important;\n  padding-inline: 12px !important;\n  border: 1px solid transparent !important;\n  background: rgba(255, 255, 255, 0.015) !important;\n  color: #94a3b8 !important;\n  transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1) !important;\n  position: relative;\n  overflow: hidden;\n}\n.v-navigation-drawer .v-list-item:hover {\n  background: rgba(255, 255, 255, 0.045) !important;\n  border-color: rgba(255, 255, 255, 0.09) !important;\n  color: #f8fafc !important;\n  transform: translateX(3px);\n}\n.v-navigation-drawer .v-list-item--active {\n  background: linear-gradient(90deg, rgba(255, 107, 26, 0.14) 0%, rgba(15, 23, 34, 0.55) 100%) !important;\n  border-color: rgba(255, 107, 26, 0.34) !important;\n  color: #ffffff !important;\n  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;\n}\n.v-navigation-drawer .v-list-item--active::before {\n  content: '';\n  position: absolute;\n  left: 0; top: 8px; bottom: 8px; width: 3px;\n  border-radius: 0 3px 3px 0;\n  background: #ff6b1a;\n  box-shadow: 0 0 10px rgba(255, 107, 26, 0.85);\n}\n.v-navigation-drawer .v-list-item--active .v-icon { color: #ff6b1a !important; }\n.v-navigation-drawer .v-list-item-title {\n  font-size: 13px !important;\n  font-weight: 600 !important;\n  letter-spacing: 0.02em !important;\n}\n.v-navigation-drawer__content::after {\n  content: 'A.M.B.E.R.  //  SCADA ENGINE';\n  margin-top: auto;\n  padding: 12px 10px 2px;\n  border-top: 1px solid rgba(255, 255, 255, 0.06);\n  font-family: 'JetBrains Mono', monospace;\n  font-size: 9.5px;\n  letter-spacing: 0.16em;\n  color: #475569;\n  text-align: center;\n}\n\n/* === Group Cards — Refined Architectural Headers === */\n.nrdb-ui-group .v-card {\n  background: rgba(14, 19, 27, 0.92) !important;\n  border: 1px solid rgba(255, 255, 255, 0.07) !important;\n  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.34) !important;\n  border-radius: 8px !important;\n}\n.nrdb-ui-group .v-card-title {\n  font-family: 'JetBrains Mono', monospace !important;\n  font-size: 10.5px !important;\n  font-weight: 700 !important;\n  text-transform: uppercase !important;\n  letter-spacing: 0.16em !important;\n  color: #94a3b8 !important;\n  padding: 12px 16px 10px !important;\n  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;\n  display: flex !important;\n  align-items: center !important;\n  gap: 8px !important;\n}\n.nrdb-ui-group .v-card-title::before {\n  content: '';\n  display: inline-block;\n  width: 6px;\n  height: 6px;\n  border-radius: 1px;\n  background: #ff6b1a;\n  box-shadow: 0 0 8px rgba(255, 107, 26, 0.7);\n  flex-shrink: 0;\n}\n\n/* === Bancada de Testes: Sleek Industrial Buttons & Switch === */\n.nrdb-ui-button .v-btn {\n  border-radius: 6px !important;\n  min-height: 44px !important;\n  font-size: 12.5px !important;\n  font-weight: 700 !important;\n  letter-spacing: 0.04em !important;\n  text-transform: none !important;\n  background: linear-gradient(180deg, #131b27 0%, #0b1018 100%) !important;\n  color: #f1f5f9 !important;\n  border: 1px solid rgba(255, 255, 255, 0.12) !important;\n  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;\n  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease !important;\n}\n.nrdb-ui-button .v-btn:hover {\n  filter: brightness(1.1);\n  transform: translateY(-1px);\n  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;\n}\n.nrdb-ui-button .v-btn:active { transform: translateY(1px); }\n\n.amber-btn-ok .v-btn {\n  border-color: rgba(34, 197, 94, 0.45) !important;\n  box-shadow: inset 3px 0 0 #22c55e, 0 4px 14px rgba(0, 0, 0, 0.35) !important;\n}\n.amber-btn-ok .v-btn .v-icon { color: #4ade80 !important; }\n\n.amber-btn-nok .v-btn {\n  border-color: rgba(239, 68, 68, 0.45) !important;\n  box-shadow: inset 3px 0 0 #ef4444, 0 4px 14px rgba(0, 0, 0, 0.35) !important;\n}\n.amber-btn-nok .v-btn .v-icon { color: #f87171 !important; }\n\n.nrdb-ui-switch {\n  background: rgba(8, 12, 18, 0.85) !important;\n  border: 1px solid rgba(255, 255, 255, 0.08) !important;\n  border-radius: 7px !important;\n  padding: 8px 14px !important;\n}\n.nrdb-ui-switch .v-label {\n  font-size: 12.5px !important;\n  color: #cbd5e1 !important;\n  opacity: 1 !important;\n}\n\n/* === Subtle Custom Scrollbar === */\n::-webkit-scrollbar { width: 7px; height: 7px; }\n::-webkit-scrollbar-track { background: #080b10; }\n::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }\n::-webkit-scrollbar-thumb:hover { background: #334155; }",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": false,
+    "templateScope": "site:style",
+    "className": "",
+    "x": 960,
+    "y": 30,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "mqtt_in_comando",
+    "type": "mqtt in",
+    "z": "tab_scada",
+    "name": "MQTT IN: linha/esteira/comando",
+    "topic": "linha/esteira/comando",
+    "qos": "1",
+    "datatype": "auto-detect",
+    "broker": "mqtt_broker_local",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 170,
+    "y": 280,
+    "wires": [
+      [
+        "fn_scada_core"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_amber_shell",
+    "type": "ui-template",
+    "z": "tab_scada",
+    "group": "",
+    "page": "",
+    "ui": "ui_base_scada",
+    "name": "A.M.B.E.R. Top Bar + Áudio Industrial",
+    "order": 0,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n  <div v-if=\"targetsReady\" style=\"display:none\">\n    <!-- TOP BAR LEFT: A.M.B.E.R. BRAND LOCKUP -->\n    <Teleport to=\"#app-bar-title\">\n      <div class=\"amber-nav-brand\">\n        <div class=\"amber-icon-badge\" aria-hidden=\"true\">\n          <svg viewBox=\"0 0 32 32\" width=\"22\" height=\"22\">\n            <defs>\n              <linearGradient id=\"amberFlame\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n                <stop offset=\"0%\" stop-color=\"#ff6b1a\"/>\n                <stop offset=\"100%\" stop-color=\"#dc2626\"/>\n              </linearGradient>\n            </defs>\n            <polygon points=\"16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5\" fill=\"url(#amberFlame)\"/>\n            <polygon points=\"16,8.2 23,12.2 23,19.8 16,23.8 9,19.8 9,12.2\" fill=\"#090c12\"/>\n            <polygon points=\"16,12 19.6,16 16,20 12.4,16\" fill=\"#ffffff\"/>\n          </svg>\n        </div>\n        <div class=\"amber-brand-text\">\n          <span class=\"amber-wordmark\">A.M.B.E.R.</span>\n          <span class=\"amber-sep\"></span>\n          <span class=\"amber-tag\">LINE-01 // SCADA</span>\n        </div>\n      </div>\n    </Teleport>\n\n    <!-- TOP BAR RIGHT: MOTOR HUD + INDUSTRIAL AUDIO + CLOCK -->\n    <Teleport to=\"#app-bar-actions\">\n      <div class=\"amber-hud\">\n        <div class=\"hud-motor\" :class=\"motorClass\">\n          <span class=\"hud-dot\"></span>\n          <span class=\"hud-label\">{{ motorLabel }}</span>\n          <span class=\"hud-eq\" v-if=\"esteira === 'RODANDO'\">\n            <i></i><i></i><i></i>\n          </span>\n        </div>\n\n        <button\n          type=\"button\"\n          class=\"hud-audio-btn\"\n          :class=\"{ active: soundOn, playing: soundOn && esteira === 'RODANDO' && audioUnlocked, muted: !soundOn }\"\n          @click.stop.prevent=\"toggleSound\"\n          :title=\"soundOn ? 'Silenciar todos os sons (motor e botões)' : 'Ativar som industrial do motor e botões'\"\n        >\n          <span class=\"audio-bars\" v-if=\"soundOn\">\n            <i></i><i></i><i></i>\n          </span>\n          <span class=\"audio-muted-icon\" v-else>✕</span>\n          <span>{{ soundOn ? (audioUnlocked ? 'ÁUDIO' : 'ATIVAR SOM') : 'MUDO' }}</span>\n        </button>\n\n        <div class=\"hud-clock\">{{ clockText }}</div>\n      </div>\n    </Teleport>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    let savedMute = false;\n    try { savedMute = window.localStorage.getItem('amber_muted') === '1'; } catch (e) {}\n    return {\n      targetsReady: false,\n      targetTimer: null,\n      soundOn: !savedMute,\n      audioUnlocked: false,\n      clockText: '--:--:--',\n      clockTimer: null,\n      lastState: null,\n      lastTotal: null,\n      ctx: null,\n      masterBus: null,\n      motorNodes: null,\n      unlockHandler: null,\n      clickSfxHandler: null\n    };\n  },\n  computed: {\n    payload() {\n      return (this.msg && this.msg.payload && typeof this.msg.payload === 'object') ? this.msg.payload : {};\n    },\n    esteira() {\n      return this.payload.esteira || 'PARADA_MANUAL';\n    },\n    motorLabel() {\n      if (this.esteira === 'PARADA_DEFEITO') return 'INTERTRAVADA';\n      if (this.esteira === 'PARADA_MANUAL') return 'MOTOR PARADO';\n      return 'MOTOR ATIVO';\n    },\n    motorClass() {\n      if (this.esteira === 'PARADA_DEFEITO') return 'm-fault';\n      if (this.esteira === 'PARADA_MANUAL') return 'm-stop';\n      return 'm-run';\n    }\n  },\n  watch: {\n    msg: {\n      immediate: true,\n      handler(newMsg) {\n        const p = newMsg && newMsg.payload ? newMsg.payload : null;\n        if (!p || typeof p !== 'object') return;\n        const nextState = p.esteira || 'PARADA_MANUAL';\n        const nextTotal = Number(p.total ?? 0);\n\n        if (this.soundOn && this.audioUnlocked) {\n          if (this.lastState !== null && nextState !== this.lastState) {\n            if (nextState === 'RODANDO') {\n              this.playMotorStart();\n            } else if (nextState === 'PARADA_DEFEITO') {\n              this.playMotorEmergencyStop();\n            } else {\n              this.playMotorStop();\n            }\n          } else if (nextState === 'RODANDO' && !this.motorNodes) {\n            this.startMotorHum(false);\n          }\n\n          if (this.lastTotal !== null && nextTotal > this.lastTotal) {\n            if (p.ultimaPeca === 'CONFORME') {\n              this.playInspectionOk();\n            } else if (p.ultimaPeca === 'NAO_CONFORME' && this.lastState === 'PARADA_DEFEITO') {\n              this.playFaultHorn();\n            }\n          }\n        }\n\n        this.lastState = nextState;\n        this.lastTotal = nextTotal;\n      }\n    }\n  },\n  mounted() {\n    this.waitForTargets();\n    this.injectFavicon();\n    this.updateClock();\n    this.clockTimer = setInterval(this.updateClock, 1000);\n\n    // Expose global SFX API so every template (Filtro, Lançador, Log, etc.) shares the exact Mute state\n    window.__AMBER_AUDIO__ = {\n      isMuted: () => !this.soundOn,\n      playAllow: () => this.playAllow(),\n      playBlock: () => this.playBlock(),\n      playSelectAll: () => this.playSelectAll(),\n      playClear: () => this.playClear(),\n      playSwitch: () => this.playSwitch(),\n      playLaunch: () => this.playLaunch(),\n      playPublish: (ok) => this.playPublish(ok)\n    };\n\n    // Unlock audio cleanly on first interaction ONLY if NOT muted and NOT clicking the mute button\n    this.unlockHandler = (e) => {\n      if (!this.soundOn) return;\n      if (e && e.target && e.target.closest && e.target.closest('.hud-audio-btn')) return;\n      if (!this.audioUnlocked) {\n        this.ensureAudio();\n        if (this.esteira === 'RODANDO' && this.soundOn) {\n          this.startMotorHum(false);\n        }\n      }\n    };\n    window.addEventListener('pointerdown', this.unlockHandler, { passive: true });\n\n    // Subtle delegated SFX for native Vuetify sidebar links, simulator buttons & switches\n    this.clickSfxHandler = (e) => {\n      if (!this.soundOn || !e || !e.target || !e.target.closest) return;\n      if (e.target.closest('.hud-audio-btn')) return;\n      const btn = e.target.closest('.nrdb-ui-button .v-btn');\n      if (btn) {\n        const txt = (btn.textContent || '').toLowerCase();\n        if (txt.includes('nao_conforme') || txt.includes('defeituosa')) this.playBlock();\n        else if (txt.includes('conforme')) this.playAllow();\n        else this.playSwitch();\n        return;\n      }\n      if (e.target.closest('.nrdb-ui-switch .v-switch, .v-navigation-drawer .v-list-item')) {\n        this.playSwitch();\n      }\n    };\n    document.addEventListener('click', this.clickSfxHandler, { passive: true });\n  },\n  beforeUnmount() {\n    if (this.targetTimer) clearInterval(this.targetTimer);\n    if (this.clockTimer) clearInterval(this.clockTimer);\n    if (this.unlockHandler) window.removeEventListener('pointerdown', this.unlockHandler);\n    if (this.clickSfxHandler) document.removeEventListener('click', this.clickSfxHandler);\n    this.killAllAudio();\n    if (window.__AMBER_AUDIO__) delete window.__AMBER_AUDIO__;\n  },\n  methods: {\n    waitForTargets() {\n      let attempts = 0;\n      const check = () => {\n        attempts += 1;\n        if (document.getElementById('app-bar-title') && document.getElementById('app-bar-actions')) {\n          this.targetsReady = true;\n          if (this.targetTimer) { clearInterval(this.targetTimer); this.targetTimer = null; }\n          return true;\n        }\n        if (attempts >= 150 && this.targetTimer) {\n          clearInterval(this.targetTimer);\n          this.targetTimer = null;\n        }\n        return false;\n      };\n      if (!check()) {\n        this.targetTimer = setInterval(check, 80);\n      }\n    },\n    injectFavicon() {\n      try {\n        const svg = \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ff6b1a'/%3E%3Cstop offset='100%25' stop-color='%23dc2626'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='6' fill='%23080b10'/%3E%3Cpolygon points='16,3 28,9.5 28,22.5 16,29 4,22.5 4,9.5' fill='url(%23g)'/%3E%3Cpolygon points='16,9 22,12.5 22,19.5 16,23 10,19.5 10,12.5' fill='%23080b10'/%3E%3Cpolygon points='16,12.5 19,16 16,19.5 13,16' fill='%23ffffff'/%3E%3C/svg%3E\";\n        let link = document.querySelector(\"link[rel~='icon']\");\n        if (!link) {\n          link = document.createElement('link');\n          link.rel = 'icon';\n          document.head.appendChild(link);\n        }\n        link.type = 'image/svg+xml';\n        link.href = svg;\n      } catch (e) {}\n    },\n    updateClock() {\n      this.clockText = new Date().toLocaleTimeString('pt-BR', { hour12: false });\n    },\n    ensureAudio() {\n      if (!this.soundOn || typeof window === 'undefined') return null;\n      const Ctx = window.AudioContext || window.webkitAudioContext;\n      if (!Ctx) return null;\n      if (!this.ctx) {\n        this.ctx = new Ctx();\n        this.masterBus = this.ctx.createGain();\n        this.masterBus.gain.setValueAtTime(1.0, this.ctx.currentTime);\n        this.masterBus.connect(this.ctx.destination);\n      }\n      if (this.ctx.state === 'suspended') {\n        this.ctx.resume().catch(() => {});\n      }\n      if (this.masterBus) {\n        this.masterBus.gain.cancelScheduledValues(this.ctx.currentTime);\n        this.masterBus.gain.setValueAtTime(1.0, this.ctx.currentTime);\n      }\n      this.audioUnlocked = true;\n      return this.ctx;\n    },\n    killAllAudio() {\n      this.stopMotorHum(true);\n      if (this.ctx && this.masterBus) {\n        try {\n          const now = this.ctx.currentTime;\n          this.masterBus.gain.cancelScheduledValues(now);\n          this.masterBus.gain.setValueAtTime(0.0, now);\n        } catch (e) {}\n      }\n      if (this.ctx && this.ctx.state === 'running') {\n        try { this.ctx.suspend().catch(() => {}); } catch (e) {}\n      }\n    },\n    toggleSound() {\n      this.soundOn = !this.soundOn;\n      try { window.localStorage.setItem('amber_muted', this.soundOn ? '0' : '1'); } catch (e) {}\n      if (this.soundOn) {\n        const ctx = this.ensureAudio();\n        if (ctx) {\n          this.playRelayClick(true);\n          if (this.esteira === 'RODANDO') {\n            this.startMotorHum(true);\n          }\n        }\n      } else {\n        this.killAllAudio();\n      }\n    },\n    createNoiseBuffer(ctx, duration) {\n      const sampleRate = ctx.sampleRate;\n      const len = Math.floor(sampleRate * duration);\n      const buf = ctx.createBuffer(1, len, sampleRate);\n      const data = buf.getChannelData(0);\n      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;\n      return buf;\n    },\n    playRelayClick(heavy) {\n      if (!this.soundOn) return;\n      const ctx = this.ensureAudio();\n      if (!ctx || !this.masterBus) return;\n      const now = ctx.currentTime;\n      const noise = ctx.createBufferSource();\n      noise.buffer = this.createNoiseBuffer(ctx, 0.045);\n      const bp = ctx.createBiquadFilter();\n      bp.type = 'bandpass';\n      bp.frequency.setValueAtTime(heavy ? 1350 : 1800, now);\n      bp.Q.setValueAtTime(1.8, now);\n      const ng = ctx.createGain();\n      ng.gain.setValueAtTime(heavy ? 0.13 : 0.08, now);\n      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.04);\n      noise.connect(bp); bp.connect(ng); ng.connect(this.masterBus);\n      noise.start(now);\n\n      const thump = ctx.createOscillator();\n      const tg = ctx.createGain();\n      thump.type = 'triangle';\n      thump.frequency.setValueAtTime(heavy ? 115 : 95, now);\n      thump.frequency.exponentialRampToValueAtTime(36, now + 0.055);\n      tg.gain.setValueAtTime(heavy ? 0.14 : 0.08, now);\n      tg.gain.exponentialRampToValueAtTime(0.001, now + 0.06);\n      thump.connect(tg); tg.connect(this.masterBus);\n      thump.start(now); thump.stop(now + 0.065);\n    },\n    startMotorHum(withRamp) {\n      if (!this.soundOn) return;\n      const ctx = this.ensureAudio();\n      if (!ctx || !this.masterBus) return;\n      if (this.motorNodes) return;\n      const now = ctx.currentTime;\n\n      const humOut = ctx.createGain();\n      humOut.gain.setValueAtTime(0.0001, now);\n      humOut.gain.linearRampToValueAtTime(0.032, now + (withRamp ? 0.55 : 0.35));\n\n      const modGain = ctx.createGain();\n      modGain.gain.value = 1.0;\n\n      const lp = ctx.createBiquadFilter();\n      lp.type = 'lowpass';\n      lp.frequency.setValueAtTime(withRamp ? 130 : 210, now);\n      if (withRamp) lp.frequency.exponentialRampToValueAtTime(215, now + 0.65);\n\n      const osc1 = ctx.createOscillator();\n      osc1.type = 'triangle';\n      osc1.frequency.setValueAtTime(withRamp ? 34 : 58, now);\n      if (withRamp) osc1.frequency.exponentialRampToValueAtTime(58, now + 0.65);\n\n      const osc2 = ctx.createOscillator();\n      osc2.type = 'sawtooth';\n      osc2.frequency.setValueAtTime(withRamp ? 68 : 116, now);\n      if (withRamp) osc2.frequency.exponentialRampToValueAtTime(116, now + 0.65);\n\n      const g1 = ctx.createGain(); g1.gain.value = 0.65;\n      const g2 = ctx.createGain(); g2.gain.value = 0.22;\n\n      // LFO modulates modGain (separate from humOut so fade-out/mute always reaches 0 cleanly!)\n      const lfo = ctx.createOscillator();\n      lfo.type = 'sine';\n      lfo.frequency.value = 3.4;\n      const lfoGain = ctx.createGain();\n      lfoGain.gain.value = 0.16;\n      lfo.connect(lfoGain);\n      lfoGain.connect(modGain.gain);\n\n      const noise = ctx.createBufferSource();\n      noise.buffer = this.createNoiseBuffer(ctx, 2.0);\n      noise.loop = true;\n      const nFilter = ctx.createBiquadFilter();\n      nFilter.type = 'bandpass';\n      nFilter.frequency.value = 310;\n      nFilter.Q.value = 2.2;\n      const ng = ctx.createGain();\n      ng.gain.value = 0.08;\n      noise.connect(nFilter); nFilter.connect(ng); ng.connect(lp);\n\n      osc1.connect(g1); g1.connect(lp);\n      osc2.connect(g2); g2.connect(lp);\n      lp.connect(modGain);\n      modGain.connect(humOut);\n      humOut.connect(this.masterBus);\n\n      osc1.start(now);\n      osc2.start(now);\n      lfo.start(now);\n      noise.start(now);\n\n      this.motorNodes = { osc1, osc2, lfo, noise, lp, humOut, modGain };\n    },\n    stopMotorHum(immediate) {\n      if (!this.motorNodes) return;\n      const nodes = this.motorNodes;\n      this.motorNodes = null;\n      const cleanup = () => {\n        try { nodes.osc1.stop(); } catch (e) {}\n        try { nodes.osc2.stop(); } catch (e) {}\n        try { nodes.lfo.stop(); } catch (e) {}\n        try { nodes.noise.stop(); } catch (e) {}\n        try { nodes.humOut.disconnect(); } catch (e) {}\n      };\n      if (immediate || !this.ctx) {\n        cleanup();\n        return;\n      }\n      const now = this.ctx.currentTime;\n      const dur = 0.72;\n      try {\n        nodes.humOut.gain.cancelScheduledValues(now);\n        nodes.humOut.gain.setValueAtTime(Math.max(0.0001, nodes.humOut.gain.value), now);\n        nodes.humOut.gain.exponentialRampToValueAtTime(0.0001, now + dur);\n        nodes.osc1.frequency.exponentialRampToValueAtTime(24, now + dur);\n        nodes.osc2.frequency.exponentialRampToValueAtTime(48, now + dur);\n        nodes.lp.frequency.exponentialRampToValueAtTime(90, now + dur);\n        setTimeout(cleanup, Math.ceil((dur + 0.08) * 1000));\n      } catch (e) { cleanup(); }\n    },\n    playMotorStart() {\n      if (!this.soundOn) return;\n      this.playRelayClick(true);\n      this.stopMotorHum(true);\n      setTimeout(() => {\n        if (this.esteira === 'RODANDO' && this.soundOn) {\n          this.startMotorHum(true);\n        }\n      }, 45);\n    },\n    playMotorStop() {\n      if (!this.soundOn) return;\n      this.playRelayClick(false);\n      this.stopMotorHum(false);\n    },\n    playMotorEmergencyStop() {\n      if (!this.soundOn) return;\n      this.playRelayClick(true);\n      this.stopMotorHum(true);\n      this.playFaultHorn();\n    },\n    playFaultHorn() {\n      if (!this.soundOn) return;\n      const ctx = this.ensureAudio();\n      if (!ctx || !this.masterBus) return;\n      const now = ctx.currentTime;\n      [0, 0.22].forEach((offset) => {\n        const osc = ctx.createOscillator();\n        const filt = ctx.createBiquadFilter();\n        const g = ctx.createGain();\n        osc.type = 'sawtooth';\n        osc.frequency.setValueAtTime(370, now + offset);\n        osc.frequency.linearRampToValueAtTime(310, now + offset + 0.16);\n        filt.type = 'lowpass';\n        filt.frequency.value = 920;\n        g.gain.setValueAtTime(0.001, now + offset);\n        g.gain.linearRampToValueAtTime(0.065, now + offset + 0.02);\n        g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.17);\n        osc.connect(filt); filt.connect(g); g.connect(this.masterBus);\n        osc.start(now + offset);\n        osc.stop(now + offset + 0.18);\n      });\n    },\n    playInspectionOk() {\n      if (!this.soundOn) return;\n      const ctx = this.ensureAudio();\n      if (!ctx || !this.masterBus) return;\n      const now = ctx.currentTime;\n      const osc = ctx.createOscillator();\n      const g = ctx.createGain();\n      osc.type = 'sine';\n      osc.frequency.setValueAtTime(980, now);\n      osc.frequency.setValueAtTime(1320, now + 0.045);\n      g.gain.setValueAtTime(0.04, now);\n      g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);\n      osc.connect(g); g.connect(this.masterBus);\n      osc.start(now); osc.stop(now + 0.12);\n    },\n    // === TACTILE INDUSTRIAL UI BUTTON SFX ===\n    playAllow() {\n      if (!this.soundOn) return;\n      const ctx = this.ensureAudio();\n      if (!ctx || !this.masterBus) return;\n      const now = ctx.currentTime;\n      // Rocker switch snap + ascending confirmation tone\n      const osc = ctx.createOscillator();\n      const g = ctx.createGain();\n      osc.type = 'triangle';\n      osc.frequency.setValueAtTime(580, now);\n      osc.frequency.exponentialRampToValueAtTime(860, now + 0.065);\n      g.gain.setValueAtTime(0.065, now);\n      g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);\n      osc.connect(g); g.connect(this.masterBus);\n      osc.start(now); osc.stop(now + 0.095);\n    },\n    playBlock() {\n      if (!this.soundOn) return;\n      const ctx = this.ensureAudio();\n      if (!ctx || !this.masterBus) return;\n      const now = ctx.currentTime;\n      // Mechanical lock clunk-down\n      const osc = ctx.createOscillator();\n      const g = ctx.createGain();\n      osc.type = 'triangle';\n      osc.frequency.setValueAtTime(420, now);\n      osc.frequency.exponentialRampToValueAtTime(195, now + 0.085);\n      g.gain.setValueAtTime(0.085, now);\n      g.gain.exponentialRampToValueAtTime(0.001, now + 0.10);\n      osc.connect(g); g.connect(this.masterBus);\n      osc.start(now); osc.stop(now + 0.105);\n    },\n    playSelectAll() {\n      if (!this.soundOn) return;\n      const ctx = this.ensureAudio();\n      if (!ctx || !this.masterBus) return;\n      const now = ctx.currentTime;\n      // 3-step ascending relay cascade\n      [520, 700, 940].forEach((freq, i) => {\n        const t = now + i * 0.048;\n        const osc = ctx.createOscillator();\n        const g = ctx.createGain();\n        osc.type = 'triangle';\n        osc.frequency.setValueAtTime(freq, t);\n        g.gain.setValueAtTime(0.055, t);\n        g.gain.exponentialRampToValueAtTime(0.001, t + 0.065);\n        osc.connect(g); g.connect(this.masterBus);\n        osc.start(t); osc.stop(t + 0.07);\n      });\n    },\n    playClear() {\n      if (!this.soundOn) return;\n      const ctx = this.ensureAudio();\n      if (!ctx || !this.masterBus) return;\n      const now = ctx.currentTime;\n      // Clean mechanical reset sweep\n      const osc = ctx.createOscillator();\n      const g = ctx.createGain();\n      osc.type = 'sine';\n      osc.frequency.setValueAtTime(620, now);\n      osc.frequency.exponentialRampToValueAtTime(210, now + 0.14);\n      g.gain.setValueAtTime(0.065, now);\n      g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);\n      osc.connect(g); g.connect(this.masterBus);\n      osc.start(now); osc.stop(now + 0.16);\n    },\n    playSwitch() {\n      if (!this.soundOn) return;\n      const ctx = this.ensureAudio();\n      if (!ctx || !this.masterBus) return;\n      const now = ctx.currentTime;\n      // Subtle crisp tactile micro-switch click\n      const osc = ctx.createOscillator();\n      const g = ctx.createGain();\n      osc.type = 'sine';\n      osc.frequency.setValueAtTime(760, now);\n      osc.frequency.exponentialRampToValueAtTime(520, now + 0.032);\n      g.gain.setValueAtTime(0.04, now);\n      g.gain.exponentialRampToValueAtTime(0.001, now + 0.038);\n      osc.connect(g); g.connect(this.masterBus);\n      osc.start(now); osc.stop(now + 0.042);\n    },\n    playLaunch() {\n      if (!this.soundOn) return;\n      const ctx = this.ensureAudio();\n      if (!ctx || !this.masterBus) return;\n      const now = ctx.currentTime;\n      // Pneumatic air-valve puff + feeder thump\n      const noise = ctx.createBufferSource();\n      noise.buffer = this.createNoiseBuffer(ctx, 0.12);\n      const hp = ctx.createBiquadFilter();\n      hp.type = 'bandpass';\n      hp.frequency.setValueAtTime(2200, now);\n      hp.frequency.exponentialRampToValueAtTime(900, now + 0.11);\n      hp.Q.value = 1.4;\n      const ng = ctx.createGain();\n      ng.gain.setValueAtTime(0.07, now);\n      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.115);\n      noise.connect(hp); hp.connect(ng); ng.connect(this.masterBus);\n      noise.start(now);\n\n      const thump = ctx.createOscillator();\n      const tg = ctx.createGain();\n      thump.type = 'triangle';\n      thump.frequency.setValueAtTime(160, now);\n      thump.frequency.exponentialRampToValueAtTime(58, now + 0.07);\n      tg.gain.setValueAtTime(0.09, now);\n      tg.gain.exponentialRampToValueAtTime(0.001, now + 0.075);\n      thump.connect(tg); tg.connect(this.masterBus);\n      thump.start(now); thump.stop(now + 0.08);\n    },\n    playPublish(ok) {\n      if (ok) this.playAllow();\n      else this.playBlock();\n    }\n  }\n}\n</script>\n\n<style>\n.amber-nav-brand { display: inline-flex; align-items: center; gap: 11px; user-select: none; }\n.amber-icon-badge {\n  width: 32px; height: 32px; border-radius: 7px; display: grid; place-items: center;\n  background: rgba(255, 90, 31, 0.09); border: 1px solid rgba(255, 90, 31, 0.28);\n  box-shadow: 0 0 18px rgba(255, 90, 31, 0.22);\n}\n.amber-brand-text { display: inline-flex; align-items: center; gap: 11px; }\n.amber-wordmark {\n  font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 700;\n  letter-spacing: 0.26em; color: #ffffff; line-height: 1;\n}\n.amber-sep { width: 1px; height: 16px; background: rgba(255, 255, 255, 0.14); }\n.amber-tag {\n  font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600;\n  letter-spacing: 0.16em; color: #64748b;\n}\n\n.amber-hud { display: inline-flex; align-items: center; gap: 8px; }\n.hud-motor {\n  display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 6px;\n  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;\n  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); color: #cbd5e1;\n}\n.hud-dot { width: 7px; height: 7px; border-radius: 50%; }\n.hud-motor.m-run { border-color: rgba(34, 197, 94, 0.35); color: #e2e8f0; }\n.hud-motor.m-run .hud-dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }\n.hud-motor.m-stop { border-color: rgba(148, 163, 184, 0.25); color: #94a3b8; }\n.hud-motor.m-stop .hud-dot { background: #64748b; }\n.hud-motor.m-fault { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; background: rgba(239, 68, 68, 0.1); }\n.hud-motor.m-fault .hud-dot { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation: hudBlink 0.9s infinite; }\n@keyframes hudBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }\n\n.hud-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; margin-left: 2px; }\n.hud-eq i { display: block; width: 2px; background: #ff6b1a; border-radius: 1px; animation: eqBar 0.75s ease-in-out infinite; }\n.hud-eq i:nth-child(1) { height: 5px; animation-delay: 0s; }\n.hud-eq i:nth-child(2) { height: 10px; animation-delay: 0.18s; }\n.hud-eq i:nth-child(3) { height: 7px; animation-delay: 0.36s; }\n@keyframes eqBar { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }\n\n.hud-audio-btn {\n  display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 6px;\n  border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.03); color: #94a3b8;\n  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;\n  cursor: pointer; transition: all 0.16s ease;\n}\n.hud-audio-btn:hover { border-color: rgba(255, 107, 26, 0.55); color: #ffffff; }\n.hud-audio-btn.active { border-color: rgba(255, 107, 26, 0.4); background: rgba(255, 107, 26, 0.1); color: #e2e8f0; }\n.hud-audio-btn.muted { border-color: rgba(239, 68, 68, 0.32); background: rgba(239, 68, 68, 0.07); color: #94a3b8; }\n.audio-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }\n.audio-bars i { display: block; width: 2px; height: 6px; background: #ff6b1a; border-radius: 1px; }\n.hud-audio-btn.playing .audio-bars i { animation: eqBar 0.6s ease-in-out infinite; }\n.hud-audio-btn.playing .audio-bars i:nth-child(2) { height: 11px; animation-delay: 0.15s; }\n.hud-audio-btn.playing .audio-bars i:nth-child(3) { height: 8px; animation-delay: 0.3s; }\n.audio-muted-icon { font-size: 11px; line-height: 1; color: #f87171; font-weight: 800; }\n\n.hud-clock {\n  font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; color: #94a3b8;\n  padding: 5px 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.025);\n  border: 1px solid rgba(255, 255, 255, 0.06); font-variant-numeric: tabular-nums;\n}\n\n@media (max-width: 720px) { .amber-sep, .amber-tag, .hud-clock { display: none; } }\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "widget:ui",
+    "className": "",
+    "x": 960,
+    "y": 40,
+    "wires": [
+      []
+    ]
+  }
+]

@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'DM Sans', Inter, system-ui, sans-serif;
+  background: #0b0e13;
+  color: #f1f2f8;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.viewport-card {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #111722;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.scene-topline {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.eyebrow {
+  font: 500 9px 'DM Mono', monospace;
+  letter-spacing: 1.8px;
+  color: #cbd5e1;
+}
+
+.scene-caption {
+  position: absolute;
+  bottom: 18px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  pointer-events: none;
+}
+
+.caption-icon {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #455064;
+  border-radius: 7px;
+  background: #1b2330d9;
+  color: #ff6b1a;
+  font-size: 16px;
+}
+
+.scene-caption strong,
+.scene-caption small {
+  display: block;
+}
+
+.scene-caption strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e5ed;
+}
+
+.scene-caption small {
+  margin-top: 3px;
+  font-size: 9px;
+  color: #9ba5b5;
+}
+
+.scene-tools {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.cam-presets {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 7px;
+  background: #0b0f17e0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.cam-preset-btn {
+  height: 25px;
+  padding: 0 10px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cam-preset-btn:hover {
+  color: #ffffff;
+  border-color: rgba(255, 107, 26, 0.45);
+}
+
+.cam-preset-btn.active {
+  background: rgba(255, 107, 26, 0.16);
+  color: #ff6b1a;
+  border-color: #ff6b1a;
+  box-shadow: 0 0 10px rgba(255, 107, 26, 0.26);
+}
+
+#reset-view {
+  width: 31px;
+  height: 31px;
+  border-radius: 6px;
+  border: 1px solid #455064;
+  background: #19212dc9;
+  color: #bec5d0;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#reset-view:hover {
+  border-color: #ff6b1a;
+  color: #ffffff;
+}
+
+@media (max-width: 540px) {
+  .scene-topline {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+  }
+  .scene-caption {
+    left: 14px;
+    bottom: 54px;
+  }
+  .scene-tools {
+    right: 12px;
+    bottom: 12px;
+  }
+}

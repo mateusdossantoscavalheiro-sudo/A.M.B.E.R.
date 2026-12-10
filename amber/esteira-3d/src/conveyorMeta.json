@@ -1,0 +1,31 @@
+{
+  "beltLinkCount": 25,
+  "beltPinCount": 25,
+  "leftX": -0.68124,
+  "rightX": 0.75623,
+  "centerY": 0.65,
+  "centerZ": -0.4648,
+  "radius": 0.32,
+  "beltTopY": 1.001,
+  "cameraX": -0.26124,
+  "cameraPostZ": -0.8648,
+  "cameraBaseY": 0.47,
+  "cameraTopY": 1.71,
+  "gearboxBadge": {
+    "x": -0.68124,
+    "y": 1.322,
+    "z": 0.4572,
+    "width": 0.44,
+    "depth": 0.22
+  },
+  "boundsMin": [
+    -1.0862,
+    0.0,
+    -0.9552
+  ],
+  "boundsMax": [
+    1.0862,
+    1.3205,
+    0.9552
+  ]
+}
