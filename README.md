@@ -383,7 +383,7 @@ Durante o desenvolvimento em ambiente acadêmico/corporativo, o projeto enfrento
 
 ## 👥 Autores e Créditos Institucionais
 
-Projeto desenvolvido para a disciplina de **IoT e Conectividade** do curso **Técnico em Cibersistemas para Automação** — **SESI SENAI CentroWEG** (Jaraguá do Sul – SC, 2026).
+Projeto desenvolvido para a disciplina de **IoT e Conectividade** e **Inteligência Artificial e Ferramentas para Análise de Dados em Sistemas Industriais** do curso **Técnico em Cibersistemas para Automação** — **SESI SENAI CentroWEG** (Jaraguá do Sul – SC, 2026).
 
 * **André Matteussi**
 
